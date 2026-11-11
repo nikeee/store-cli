@@ -31,7 +31,7 @@ Generated from the command help by `go generate ./...`; do not edit.
 - `store apple screenshots delete --locale <l> --device <d> [--version <v>]` - Delete the screenshot set of one locale and device
 - `store apple screenshots list [--locale <l>] [--device <d>] [--version <v>]` - List the screenshot sets of a version
 - `store apple screenshots upload --locale <l> [--device <d>] [--version <v>] [--replace] <png>...` - Upload screenshots to the set of one locale and device
-- `store apple submit <version> [--build N|latest] [--metadata <dir>] [--screenshots <dir>] [--release-notes <dir>] [--release manual|after-approval|scheduled] [--release-date <time>]` - Do the whole App Store submission of a version
+- `store apple submit <version|latest> [--build N|latest] [--metadata <dir>] [--screenshots <dir>] [--release-notes <dir>] [--release manual|after-approval|scheduled] [--release-date <time>]` - Do the whole App Store submission of a version
 - `store apple testflight group add-build <group> <build>` - Add a build to a beta group
 - `store apple testflight group create <name>` - Create a beta group
 - `store apple testflight group list` - List the beta groups of the app

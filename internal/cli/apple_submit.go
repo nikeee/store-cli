@@ -8,22 +8,25 @@ import (
 
 func newAppleSubmitCmd() *cobra.Command {
 	cmd := &cobra.Command{
-		Use:   "submit <version> [--build N|latest] [--metadata <dir>] [--screenshots <dir>] [--release-notes <dir>] [--release manual|after-approval|scheduled] [--release-date <time>]",
+		Use:   "submit <version|latest> [--build N|latest] [--metadata <dir>] [--screenshots <dir>] [--release-notes <dir>] [--release manual|after-approval|scheduled] [--release-date <time>]",
 		Short: "Do the whole App Store submission of a version",
 		Long: "The whole App Store submission in one command:\n" +
 			"1. Find the build (--build, default latest = newest VALID, unexpired build of <version>).\n" +
+			"   <version> latest is the version of that build, matching builds of any version.\n" +
 			"2. Find or create the version. It must be editable (PREPARE_FOR_SUBMISSION, DEVELOPER_REJECTED,\n" +
 			"   REJECTED, METADATA_REJECTED, INVALID_BINARY); otherwise exit 1 with its state.\n" +
 			"3. Attach the build. Set the release type only when --release is given (scheduled needs\n" +
 			"   --release-date, an RFC 3339 time; --release-date needs --release scheduled).\n" +
 			"4. --metadata: run push against this version.\n" +
 			"5. --release-notes: set \"What's New\" per locale. While the app has never had a released version,\n" +
-			"   this step is skipped with a notice (Apple rejects the field then).\n" +
+			"   this step is skipped with a notice (Apple rejects the field then). Every localization of the\n" +
+			"   version needs a <locale>.txt; a missing one is exit 1 before What's New is set.\n" +
 			"6. Submit as in version submit.\n" +
 			"Local inputs are checked before the first API call. --dry-run changes nothing and shows the steps.\n" +
 			"Result: SubmitResult",
-		Example: "  store apple submit 1.4.0 --metadata fastlane/metadata --release-notes release-notes --release after-approval",
-		Args:    cobra.ExactArgs(1),
+		Example: "  store apple submit 1.4.0 --metadata fastlane/metadata --release-notes release-notes --release after-approval\n" +
+			"  store apple submit latest --release-notes release-notes --release after-approval",
+		Args: cobra.ExactArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {
 			o := apple.SubmitOptions{Version: args[0], Platform: platformFlag(cmd), DryRun: dryRun(cmd)}
 			o.Build, _ = cmd.Flags().GetString("build")

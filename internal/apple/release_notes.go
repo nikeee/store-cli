@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"slices"
+	"strings"
 
 	"github.com/nikeee/store-cli/internal/apple/asc"
 	"github.com/nikeee/store-cli/internal/clierr"
@@ -43,15 +44,17 @@ type ReleaseNote struct {
 // localization on v. An app without a released version is a *clierr.Error
 // with code NOT_YET_RELEASED.
 func (s *Service) SetReleaseNotes(ctx context.Context, app App, v Version, notes map[string]string) ([]ReleaseNote, error) {
-	return s.setReleaseNotes(ctx, app, v, notes, false)
+	return s.setReleaseNotes(ctx, app, v, notes, false, false)
 }
 
 // PreviewReleaseNotes checks like SetReleaseNotes but sends no change.
 func (s *Service) PreviewReleaseNotes(ctx context.Context, app App, v Version, notes map[string]string) ([]ReleaseNote, error) {
-	return s.setReleaseNotes(ctx, app, v, notes, true)
+	return s.setReleaseNotes(ctx, app, v, notes, true, false)
 }
 
-func (s *Service) setReleaseNotes(ctx context.Context, app App, v Version, notes map[string]string, dryRun bool) ([]ReleaseNote, error) {
+// setReleaseNotes sets What's New per locale. With complete, every
+// localization of v needs a text, as the review submission does.
+func (s *Service) setReleaseNotes(ctx context.Context, app App, v Version, notes map[string]string, dryRun, complete bool) ([]ReleaseNote, error) {
 	field, ok := metadata.FieldByFile(metadata.AppleFields, releaseNotesFile)
 	if !ok {
 		return nil, clierr.New("internal error: no release notes field")
@@ -81,6 +84,16 @@ func (s *Service) setReleaseNotes(ctx context.Context, app App, v Version, notes
 			e.Hint = "store apple listing locale add " + l
 			return nil, e
 		}
+	}
+	var missing []string
+	for l := range ids {
+		if _, ok := notes[l]; !ok {
+			missing = append(missing, l)
+		}
+	}
+	if complete && len(missing) > 0 {
+		slices.Sort(missing)
+		return nil, clierr.New("no What's New for %s; version %s needs it for every localization", strings.Join(missing, ", "), v.Version)
 	}
 	out := make([]ReleaseNote, 0, len(locales))
 	for _, l := range locales {

@@ -197,6 +197,50 @@ func TestSubmitLatestIsNewestValidBuild(t *testing.T) {
 	}
 }
 
+// Version latest is the version of the newest valid, unexpired build of any version.
+func TestSubmitLatestVersion(t *testing.T) {
+	srv := submitServer(t, "app_appStoreVersions.json", "builds_valid.json")
+	res, err := newService(t, srv).Submit(t.Context(), listingApp, SubmitOptions{Version: "latest", Platform: "ios", Build: "latest"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if res.Version != "1.3.0" || res.Build != "45" {
+		t.Errorf("res = %+v", res)
+	}
+	for _, r := range srv.Requests() {
+		if r.Path == "/v1/builds" && (r.Query.Has("filter[preReleaseVersion.version]") || r.Query.Get("filter[processingState]") != "VALID") {
+			t.Errorf("build query = %v", r.Query)
+		}
+	}
+}
+
+func TestSubmitLatestVersionNoBuild(t *testing.T) {
+	srv := submitServer(t, "app_appStoreVersions.json", "builds_empty.json")
+	_, err := newService(t, srv).Submit(t.Context(), listingApp, SubmitOptions{Version: "latest", Platform: "ios", Build: "latest"})
+	var ce *clierr.Error
+	if !errors.As(err, &ce) || ce.Hint != "store apple build list" {
+		t.Fatalf("err = %v", err)
+	}
+}
+
+// Every localization of the version needs What's New; a missing one stops
+// before What's New is set and before the submission.
+func TestSubmitReleaseNotesMissingLocale(t *testing.T) {
+	srv := submitServer(t, "app_appStoreVersions.json", "builds_valid.json")
+	srv.Handle("GET", "/v1/appStoreVersions/{id}/appStoreVersionLocalizations", ascfake.JSON(http.StatusOK, "version_localizations.json"))
+	o := submitInputs(t)
+	o.MetadataDir = ""
+	_, err := newService(t, srv).Submit(t.Context(), listingApp, o)
+	if err == nil || !strings.Contains(err.Error(), "no What's New for de-DE") || !strings.Contains(err.Error(), "not done: set release notes, submit") {
+		t.Fatalf("err = %v", err)
+	}
+	for _, m := range submitMutations(srv) {
+		if strings.HasPrefix(m, "PATCH /v1/appStoreVersionLocalizations/") || strings.HasPrefix(m, "POST /v1/reviewSubmissions") {
+			t.Errorf("sent %s", m)
+		}
+	}
+}
+
 func TestSubmitInvalidInputMakesNoRequest(t *testing.T) {
 	srv := submitServer(t, "app_appStoreVersions.json", "builds_valid.json")
 	root := t.TempDir()

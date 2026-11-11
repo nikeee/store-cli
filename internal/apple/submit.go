@@ -27,7 +27,8 @@ const (
 	stepSubmit        = "submit"
 )
 
-// SubmitOptions are the inputs of Submit. Build is a build number or
+// SubmitOptions are the inputs of Submit. Version is a version string or
+// "latest" (the version of the build). Build is a build number or
 // "latest". MetadataDir, ScreenshotsDir and Notes (locale -> What's New, see
 // metadata.ReadReleaseNotesDir) are optional. ReleaseType is an App Store
 // Connect release type (see ParseReleaseType), empty to leave it as it is.
@@ -148,6 +149,9 @@ func (s *Service) Submit(ctx context.Context, app App, o SubmitOptions) (SubmitR
 	b, err := s.submitBuild(ctx, app, o)
 	if err != nil {
 		return SubmitResult{}, err
+	}
+	if o.Version == "latest" {
+		o.Version = b.Version
 	}
 	v, found, err := s.FindVersion(ctx, app, o.Version, o.Platform)
 	if err != nil {
@@ -275,13 +279,23 @@ func (s *Service) createOptions(o SubmitOptions) CreateVersionOptions {
 
 // submitBuild resolves o.Build, which must be a valid build of o.Version;
 // "latest" (the default) is the newest valid, unexpired build of o.Version.
+// Version "latest" matches builds of any version.
 func (s *Service) submitBuild(ctx context.Context, app App, o SubmitOptions) (Build, error) {
-	if o.Build != "" && o.Build != "latest" {
-		return s.ResolveBuild(ctx, app, o.Build, o.Version, o.Platform)
+	version := o.Version
+	if version == "latest" {
+		version = ""
 	}
-	builds, err := s.ListBuilds(ctx, app, BuildFilter{Version: o.Version, State: "valid", Limit: 1, Platform: o.Platform, ExcludeExpired: true})
+	if o.Build != "" && o.Build != "latest" {
+		return s.ResolveBuild(ctx, app, o.Build, version, o.Platform)
+	}
+	builds, err := s.ListBuilds(ctx, app, BuildFilter{Version: version, State: "valid", Limit: 1, Platform: o.Platform, ExcludeExpired: true})
 	if err != nil {
 		return Build{}, err
+	}
+	if len(builds) == 0 && version == "" {
+		e := clierr.New("no valid, unexpired build found")
+		e.Hint = "store apple build list"
+		return Build{}, e
 	}
 	if len(builds) == 0 {
 		e := clierr.New("no valid build found for version %s", o.Version)
@@ -356,10 +370,8 @@ func (s *Service) submitReleaseNotes(ctx context.Context, app App, o SubmitOptio
 		if released, err = s.HasReleasedVersion(ctx, app, o.Platform); err == nil && !released {
 			err = notYetReleased()
 		}
-	case o.DryRun:
-		_, err = s.PreviewReleaseNotes(ctx, app, v, o.Notes)
 	default:
-		_, err = s.SetReleaseNotes(ctx, app, v, o.Notes)
+		_, err = s.setReleaseNotes(ctx, app, v, o.Notes, o.DryRun, true)
 	}
 	var ce *clierr.Error
 	if errors.As(err, &ce) && ce.Code == CodeNotYetReleased {
