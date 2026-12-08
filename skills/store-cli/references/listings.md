@@ -11,6 +11,8 @@ writes the store into it. Field files, devices, image types and the locale mappi
   android/<language>/*.txt       Google Play, Play codes: en-US, it-IT, es-419, zh-CN
   android/<language>/images/     phoneScreenshots/, featureGraphic.png, icon.png, ...
 <screenshots>/<locale>/*.png     App Store screenshots, default <dir>/../screenshots
+<creatives>/<locale>/header.png, search.png   product page header and search results image,
+                                 default <dir>/../creatives
 ```
 
 ## Workflow
@@ -23,7 +25,7 @@ store apple push fastlane/metadata --dry-run       # plan: create / update / del
 store apple push fastlane/metadata                 # after the user agreed to the plan
 ```
 
-Same with `store google pull|lint|push`. `--only texts,screenshots,review` (Apple) or
+Same with `store google pull|lint|push`. `--only texts,screenshots,creatives,review` (Apple) or
 `--only texts,images` (Google) limits a push. `store apple submit --metadata <dir>` runs the push
 as part of a submission.
 
@@ -44,6 +46,10 @@ what blocks a submission (empty required files) and warnings for store recommend
 - Apple screenshots: PNG without alpha or JPEG. The device comes from the pixel size; for a size
   that fits several devices put the files in `<locale>/<device-alias>/`. Order is the file name
   order. One changed file replaces the whole set of that device; other devices stay.
+- Apple header and search results: `<creatives>/<locale>/header.png` (3840x1646 PNG) and
+  `search.png` (3:2, PNG or JPEG); a 5244x2950 PNG fits both. They live in the asset library
+  and are uploaded only when the library lacks that content; a changed file replaces the
+  placement of that locale.
 - Google: folders under `android/` use Play codes; an App Store code (`zh-Hans`) is an error that
   names the Play code. Phone screenshots 2 to 8, feature graphic exactly 1024x500.
 - App Store app info texts (name, subtitle, privacy URL) change only while an app info is
@@ -54,6 +60,7 @@ what blocks a submission (empty required files) and warnings for store recommend
 For one field or one image set, use the direct commands instead of a push:
 `store apple listing set --locale de-DE --description @desc.txt`,
 `store apple screenshots upload --locale en-US --replace shots/*.png`,
+`store apple placements set header --locale de-DE header.png`,
 `store google listing set --locale de-DE --title "..."`,
 `store google images upload --locale en-US --type feature-graphic feature.png`.
 Text flags take a value or `@file`.

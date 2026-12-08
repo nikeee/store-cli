@@ -7,6 +7,150 @@ import (
 	"net/url"
 )
 
+// AppAssetLibrariesImagesGetToManyRelatedParams holds the parameters of AppAssetLibrariesImagesGetToManyRelated.
+type AppAssetLibrariesImagesGetToManyRelatedParams struct {
+	ID                              string   // path id, required
+	FilterCategory                  []string // query filter[category]
+	FilterState                     []string // query filter[state]
+	FilterReferenceName             []string // query filter[referenceName]
+	FilterSpecID                    []string // query filter[specId]
+	FilterID                        []string // query filter[id]
+	Sort                            []string // query sort
+	FieldsAppAssetLibraryImages     []string // query fields[appAssetLibraryImages]
+	FieldsAppAssetLibraryPlacements []string // query fields[appAssetLibraryPlacements]
+	Limit                           int      // query limit
+	Include                         []string // query include
+	LimitPlacements                 int      // query limit[placements]
+}
+
+// AppAssetLibrariesImagesGetToManyRelated sends GET /v1/appAssetLibraries/{id}/images (appAssetLibraries_images_getToManyRelated).
+func (c *Client) AppAssetLibrariesImagesGetToManyRelated(ctx context.Context, params AppAssetLibrariesImagesGetToManyRelatedParams) (*AppAssetLibraryImagesResponse, error) {
+	q := url.Values{}
+	setList(q, "filter[category]", params.FilterCategory)
+	setList(q, "filter[state]", params.FilterState)
+	setList(q, "filter[referenceName]", params.FilterReferenceName)
+	setList(q, "filter[specId]", params.FilterSpecID)
+	setList(q, "filter[id]", params.FilterID)
+	setList(q, "sort", params.Sort)
+	setList(q, "fields[appAssetLibraryImages]", params.FieldsAppAssetLibraryImages)
+	setList(q, "fields[appAssetLibraryPlacements]", params.FieldsAppAssetLibraryPlacements)
+	setInt(q, "limit", params.Limit)
+	setList(q, "include", params.Include)
+	setInt(q, "limit[placements]", params.LimitPlacements)
+	u := c.url("/v1/appAssetLibraries/"+url.PathEscape(params.ID)+"/images", q)
+	out := new(AppAssetLibraryImagesResponse)
+	if err := c.do(ctx, "GET", u, nil, out); err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// AppAssetLibraryImagesCreateInstance sends POST /v1/appAssetLibraryImages (appAssetLibraryImages_createInstance).
+func (c *Client) AppAssetLibraryImagesCreateInstance(ctx context.Context, body AppAssetLibraryImageCreateRequest) (*AppAssetLibraryImageResponse, error) {
+	u := c.url("/v1/appAssetLibraryImages", nil)
+	out := new(AppAssetLibraryImageResponse)
+	if err := c.do(ctx, "POST", u, body, out); err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// AppAssetLibraryImagesDeleteInstanceParams holds the parameters of AppAssetLibraryImagesDeleteInstance.
+type AppAssetLibraryImagesDeleteInstanceParams struct {
+	ID string // path id, required
+}
+
+// AppAssetLibraryImagesDeleteInstance sends DELETE /v1/appAssetLibraryImages/{id} (appAssetLibraryImages_deleteInstance).
+func (c *Client) AppAssetLibraryImagesDeleteInstance(ctx context.Context, params AppAssetLibraryImagesDeleteInstanceParams) error {
+	u := c.url("/v1/appAssetLibraryImages/"+url.PathEscape(params.ID), nil)
+	return c.do(ctx, "DELETE", u, nil, nil)
+}
+
+// AppAssetLibraryImagesGetInstanceParams holds the parameters of AppAssetLibraryImagesGetInstance.
+type AppAssetLibraryImagesGetInstanceParams struct {
+	ID                              string   // path id, required
+	FieldsAppAssetLibraryImages     []string // query fields[appAssetLibraryImages]
+	FieldsAppAssetLibraryPlacements []string // query fields[appAssetLibraryPlacements]
+	Include                         []string // query include
+	LimitPlacements                 int      // query limit[placements]
+}
+
+// AppAssetLibraryImagesGetInstance sends GET /v1/appAssetLibraryImages/{id} (appAssetLibraryImages_getInstance).
+func (c *Client) AppAssetLibraryImagesGetInstance(ctx context.Context, params AppAssetLibraryImagesGetInstanceParams) (*AppAssetLibraryImageResponse, error) {
+	q := url.Values{}
+	setList(q, "fields[appAssetLibraryImages]", params.FieldsAppAssetLibraryImages)
+	setList(q, "fields[appAssetLibraryPlacements]", params.FieldsAppAssetLibraryPlacements)
+	setList(q, "include", params.Include)
+	setInt(q, "limit[placements]", params.LimitPlacements)
+	u := c.url("/v1/appAssetLibraryImages/"+url.PathEscape(params.ID), q)
+	out := new(AppAssetLibraryImageResponse)
+	if err := c.do(ctx, "GET", u, nil, out); err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// AppAssetLibraryImagesUpdateInstanceParams holds the parameters of AppAssetLibraryImagesUpdateInstance.
+type AppAssetLibraryImagesUpdateInstanceParams struct {
+	ID string // path id, required
+}
+
+// AppAssetLibraryImagesUpdateInstance sends PATCH /v1/appAssetLibraryImages/{id} (appAssetLibraryImages_updateInstance).
+func (c *Client) AppAssetLibraryImagesUpdateInstance(ctx context.Context, params AppAssetLibraryImagesUpdateInstanceParams, body AppAssetLibraryImageUpdateRequest) (*AppAssetLibraryImageResponse, error) {
+	u := c.url("/v1/appAssetLibraryImages/"+url.PathEscape(params.ID), nil)
+	out := new(AppAssetLibraryImageResponse)
+	if err := c.do(ctx, "PATCH", u, body, out); err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// AppAssetLibraryPlacementsCreateInstance sends POST /v1/appAssetLibraryPlacements (appAssetLibraryPlacements_createInstance).
+func (c *Client) AppAssetLibraryPlacementsCreateInstance(ctx context.Context, body AppAssetLibraryPlacementCreateRequest) (*AppAssetLibraryPlacementResponse, error) {
+	u := c.url("/v1/appAssetLibraryPlacements", nil)
+	out := new(AppAssetLibraryPlacementResponse)
+	if err := c.do(ctx, "POST", u, body, out); err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// AppAssetLibraryPlacementsDeleteInstanceParams holds the parameters of AppAssetLibraryPlacementsDeleteInstance.
+type AppAssetLibraryPlacementsDeleteInstanceParams struct {
+	ID string // path id, required
+}
+
+// AppAssetLibraryPlacementsDeleteInstance sends DELETE /v1/appAssetLibraryPlacements/{id} (appAssetLibraryPlacements_deleteInstance).
+func (c *Client) AppAssetLibraryPlacementsDeleteInstance(ctx context.Context, params AppAssetLibraryPlacementsDeleteInstanceParams) error {
+	u := c.url("/v1/appAssetLibraryPlacements/"+url.PathEscape(params.ID), nil)
+	return c.do(ctx, "DELETE", u, nil, nil)
+}
+
+// AppAssetLibraryRefDataGetCollectionParams holds the parameters of AppAssetLibraryRefDataGetCollection.
+type AppAssetLibraryRefDataGetCollectionParams struct {
+	FilterPlacementTypes         []string // query filter[placementTypes]
+	FilterPlacementProfileGroups []string // query filter[placementProfileGroups]
+	FilterFeatures               []string // query filter[features]
+	FilterSpecs                  []string // query filter[specs]
+	FieldsAppAssetLibraryRefData []string // query fields[appAssetLibraryRefData]
+}
+
+// AppAssetLibraryRefDataGetCollection sends GET /v1/appAssetLibraryRefData (appAssetLibraryRefData_getCollection).
+func (c *Client) AppAssetLibraryRefDataGetCollection(ctx context.Context, params AppAssetLibraryRefDataGetCollectionParams) (*AppAssetLibraryRefDataResponse, error) {
+	q := url.Values{}
+	setList(q, "filter[placementTypes]", params.FilterPlacementTypes)
+	setList(q, "filter[placementProfileGroups]", params.FilterPlacementProfileGroups)
+	setList(q, "filter[features]", params.FilterFeatures)
+	setList(q, "filter[specs]", params.FilterSpecs)
+	setList(q, "fields[appAssetLibraryRefData]", params.FieldsAppAssetLibraryRefData)
+	u := c.url("/v1/appAssetLibraryRefData", q)
+	out := new(AppAssetLibraryRefDataResponse)
+	if err := c.do(ctx, "GET", u, nil, out); err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // AppInfoLocalizationsCreateInstance sends POST /v1/appInfoLocalizations (appInfoLocalizations_createInstance).
 func (c *Client) AppInfoLocalizationsCreateInstance(ctx context.Context, body AppInfoLocalizationCreateRequest) (*AppInfoLocalizationResponse, error) {
 	u := c.url("/v1/appInfoLocalizations", nil)
@@ -490,6 +634,60 @@ func (c *Client) AppStoreVersionLocalizationsDeleteInstance(ctx context.Context,
 	return c.do(ctx, "DELETE", u, nil, nil)
 }
 
+// AppStoreVersionLocalizationsPlacementsGetToManyRelatedParams holds the parameters of AppStoreVersionLocalizationsPlacementsGetToManyRelated.
+type AppStoreVersionLocalizationsPlacementsGetToManyRelatedParams struct {
+	ID                                                    string   // path id, required
+	FilterPlacementType                                   []string // query filter[placementType]
+	FilterPlacementGroup                                  []string // query filter[placementGroup]
+	FilterState                                           []string // query filter[state]
+	FilterImage                                           []string // query filter[image]
+	FilterVideo                                           []string // query filter[video]
+	FilterAppEventLocalization                            []string // query filter[appEventLocalization]
+	FilterAppCustomProductPageLocalization                []string // query filter[appCustomProductPageLocalization]
+	FilterAppStoreVersionExperimentTreatmentLocalization  []string // query filter[appStoreVersionExperimentTreatmentLocalization]
+	FilterID                                              []string // query filter[id]
+	Sort                                                  []string // query sort
+	FieldsAppAssetLibraryPlacements                       []string // query fields[appAssetLibraryPlacements]
+	FieldsAppAssetLibraryImages                           []string // query fields[appAssetLibraryImages]
+	FieldsAppAssetLibraryVideos                           []string // query fields[appAssetLibraryVideos]
+	FieldsAppEventLocalizations                           []string // query fields[appEventLocalizations]
+	FieldsAppStoreVersionLocalizations                    []string // query fields[appStoreVersionLocalizations]
+	FieldsAppCustomProductPageLocalizations               []string // query fields[appCustomProductPageLocalizations]
+	FieldsAppStoreVersionExperimentTreatmentLocalizations []string // query fields[appStoreVersionExperimentTreatmentLocalizations]
+	Limit                                                 int      // query limit
+	Include                                               []string // query include
+}
+
+// AppStoreVersionLocalizationsPlacementsGetToManyRelated sends GET /v1/appStoreVersionLocalizations/{id}/placements (appStoreVersionLocalizations_placements_getToManyRelated).
+func (c *Client) AppStoreVersionLocalizationsPlacementsGetToManyRelated(ctx context.Context, params AppStoreVersionLocalizationsPlacementsGetToManyRelatedParams) (*AppAssetLibraryPlacementsResponse, error) {
+	q := url.Values{}
+	setList(q, "filter[placementType]", params.FilterPlacementType)
+	setList(q, "filter[placementGroup]", params.FilterPlacementGroup)
+	setList(q, "filter[state]", params.FilterState)
+	setList(q, "filter[image]", params.FilterImage)
+	setList(q, "filter[video]", params.FilterVideo)
+	setList(q, "filter[appEventLocalization]", params.FilterAppEventLocalization)
+	setList(q, "filter[appCustomProductPageLocalization]", params.FilterAppCustomProductPageLocalization)
+	setList(q, "filter[appStoreVersionExperimentTreatmentLocalization]", params.FilterAppStoreVersionExperimentTreatmentLocalization)
+	setList(q, "filter[id]", params.FilterID)
+	setList(q, "sort", params.Sort)
+	setList(q, "fields[appAssetLibraryPlacements]", params.FieldsAppAssetLibraryPlacements)
+	setList(q, "fields[appAssetLibraryImages]", params.FieldsAppAssetLibraryImages)
+	setList(q, "fields[appAssetLibraryVideos]", params.FieldsAppAssetLibraryVideos)
+	setList(q, "fields[appEventLocalizations]", params.FieldsAppEventLocalizations)
+	setList(q, "fields[appStoreVersionLocalizations]", params.FieldsAppStoreVersionLocalizations)
+	setList(q, "fields[appCustomProductPageLocalizations]", params.FieldsAppCustomProductPageLocalizations)
+	setList(q, "fields[appStoreVersionExperimentTreatmentLocalizations]", params.FieldsAppStoreVersionExperimentTreatmentLocalizations)
+	setInt(q, "limit", params.Limit)
+	setList(q, "include", params.Include)
+	u := c.url("/v1/appStoreVersionLocalizations/"+url.PathEscape(params.ID)+"/placements", q)
+	out := new(AppAssetLibraryPlacementsResponse)
+	if err := c.do(ctx, "GET", u, nil, out); err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // AppStoreVersionLocalizationsUpdateInstanceParams holds the parameters of AppStoreVersionLocalizationsUpdateInstance.
 type AppStoreVersionLocalizationsUpdateInstanceParams struct {
 	ID string // path id, required
@@ -807,6 +1005,24 @@ func (c *Client) AppsAppStoreVersionsGetToManyRelated(ctx context.Context, param
 	setInt(q, "limit[appStoreVersionExperimentsV2]", params.LimitAppStoreVersionExperimentsV2)
 	u := c.url("/v1/apps/"+url.PathEscape(params.ID)+"/appStoreVersions", q)
 	out := new(AppStoreVersionsResponse)
+	if err := c.do(ctx, "GET", u, nil, out); err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// AppsAssetLibraryGetToOneRelatedParams holds the parameters of AppsAssetLibraryGetToOneRelated.
+type AppsAssetLibraryGetToOneRelatedParams struct {
+	ID                      string   // path id, required
+	FieldsAppAssetLibraries []string // query fields[appAssetLibraries]
+}
+
+// AppsAssetLibraryGetToOneRelated sends GET /v1/apps/{id}/assetLibrary (apps_assetLibrary_getToOneRelated).
+func (c *Client) AppsAssetLibraryGetToOneRelated(ctx context.Context, params AppsAssetLibraryGetToOneRelatedParams) (*AppAssetLibraryResponse, error) {
+	q := url.Values{}
+	setList(q, "fields[appAssetLibraries]", params.FieldsAppAssetLibraries)
+	u := c.url("/v1/apps/"+url.PathEscape(params.ID)+"/assetLibrary", q)
+	out := new(AppAssetLibraryResponse)
 	if err := c.do(ctx, "GET", u, nil, out); err != nil {
 		return nil, err
 	}

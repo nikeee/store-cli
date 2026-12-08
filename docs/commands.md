@@ -111,12 +111,21 @@ fastlane-compatible, so existing fastlane projects work unchanged:
 <screenshots>/                      App Store screenshots, default: <dir>/../screenshots
   <locale>/*.png                    device detected from the pixel size, sorted by file name
   <locale>/<device-alias>/*.png     explicit device, for sizes that fit several devices
+
+<creatives>/                        App Store header and search results images, default: <dir>/../creatives
+  <locale>/header.png               product page header, optional
+  <locale>/search.png               search results image (.png, .jpg or .jpeg), optional
 ```
 
 The file names of every field and the image paths are in [tables](reference/tables.md).
 Images are ordered by file name in byte order (`10.png` before `2.png`, `B.png` before `a.png`), so
 number them `01.png`, `02.png`. An image file or folder in `images/` that is no image type is an
-error, as is an unknown device folder.
+error, as is an unknown device folder, and any other image file or folder in a `<creatives>/<locale>/`.
+The header and search results images are images of the app's asset library that a placement per
+locale points at. push uploads a file only when the library has no image with its MD5 (store puts
+the MD5 into the stored file name) and replaces a placement only when it shows another image; the
+old image stays in the library. `store apple assets` and `store apple placements` do the same one at
+a time.
 Release notes for both stores can live in a separate directory with one `<locale>.txt` per locale
 (`--release-notes <dir>`).
 

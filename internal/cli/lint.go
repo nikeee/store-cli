@@ -17,14 +17,14 @@ const lintHelpEnd = "A missing file or image is no finding: push leaves it alone
 
 func newAppleLintCmd() *cobra.Command {
 	cmd := &cobra.Command{
-		Use:   "lint <dir> [--screenshots <dir>] [--only texts,screenshots,review] [--release-notes <dir>] [--strict]",
+		Use:   "lint <dir> [--screenshots <dir>] [--creatives <dir>] [--only texts,screenshots,creatives,review] [--release-notes <dir>] [--strict]",
 		Short: "Check a metadata directory offline",
-		Long: "Checks the metadata directory and its screenshots (default <dir>/../screenshots) without\n" +
-			"credentials or network and reports every problem at once.\n" +
+		Long: "Checks the metadata directory, its screenshots (default <dir>/../screenshots) and creatives\n" +
+			"(default <dir>/../creatives) without credentials or network and reports every problem at once.\n" +
 			"Errors:\n" +
 			"- everything push rejects: text limits (keywords in bytes), a name under 2 characters,\n" +
 			"  demo_required.txt not true or false, screenshot format, alpha channel, size and count,\n" +
-			"  unknown device folders\n" +
+			"  unknown device folders; header and search results format, alpha channel and size, unknown files\n" +
 			"- an empty description.txt, keywords.txt or support_url.txt (required to submit)\n" +
 			"- Apple Watch screenshots of more than one size across the locales\n" +
 			"- with --release-notes: the release notes in that directory\n" +
@@ -38,9 +38,10 @@ func newAppleLintCmd() *cobra.Command {
 		Args: cobra.ExactArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {
 			shots, _ := cmd.Flags().GetString("screenshots")
+			creatives, _ := cmd.Flags().GetString("creatives")
 			only, _ := cmd.Flags().GetStringSlice("only")
 			notes, _ := cmd.Flags().GetString("release-notes")
-			res, err := apple.Lint(apple.PushOptions{Dir: args[0], ScreenshotsDir: shots, Platform: platformFlag(cmd), Only: only}, notes)
+			res, err := apple.Lint(apple.PushOptions{Dir: args[0], ScreenshotsDir: shots, CreativesDir: creatives, Platform: platformFlag(cmd), Only: only}, notes)
 			if err != nil {
 				return err
 			}
@@ -48,6 +49,7 @@ func newAppleLintCmd() *cobra.Command {
 		},
 	}
 	addScreenshotsDirFlag(cmd)
+	addCreativesDirFlag(cmd)
 	cmd.Flags().StringSlice("only", nil, "parts to check, comma separated: "+strings.Join(apple.PushParts, ", ")+" (default: all)")
 	addLintFlags(cmd)
 	return cmd

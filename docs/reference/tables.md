@@ -101,6 +101,15 @@ Per locale. Files live in `<dir>/android/<locale>/`; flags belong to `store goog
 | `watch-4` | `APP_WATCH_SERIES_4` | - | ios | 368x448 |
 | `watch-3` | `APP_WATCH_SERIES_3` | - | ios | 312x390 |
 
+## App Store header and search results
+
+Placement names of `store apple placements`, and the file stems in `<creatives>/<locale>/` for push. No alpha channel; the 5244x2950 PNG (universal) fits both.
+
+| Placement | File | Placement type | Format | Sizes |
+|---|---|---|---|---|
+| `header` | header.png | `PRODUCT_PAGE_HEADER_ASSET` | PNG | 3840x1646, or 5244x2950 (universal) |
+| `search` | search.png, search.jpg, search.jpeg | `APP_STORE_SEARCH_RESULTS_ASSET` | PNG or JPEG | 3:2 from 1920x1280 to 3840x2560, or 5244x2950 (universal, PNG) |
+
 ## Google Play image types
 
 `--type` aliases. Paths are relative to `<dir>/android/<locale>/`; a folder holds several images in file name order.

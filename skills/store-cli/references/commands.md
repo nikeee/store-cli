@@ -7,6 +7,9 @@ Generated from the command help by `go generate ./...`; do not edit.
 
 - `store apple app list` - List all apps of the team
 - `store apple app show` - Show the app given by --app
+- `store apple assets delete <asset-id>...` - Delete images from the asset library
+- `store apple assets list` - List the creative images of the asset library
+- `store apple assets upload <png|jpeg>... [--timeout <d>]` - Upload images to the asset library
 - `store apple auth check` - Verify the credentials with one read call
 - `store apple build expire <build>` - Expire a build in TestFlight
 - `store apple build list` - List builds, newest first
@@ -15,23 +18,26 @@ Generated from the command help by `go generate ./...`; do not edit.
 - `store apple build upload <ipa>` - Upload an IPA to App Store Connect
 - `store apple build wait <build>` - Wait until a build exists and is processed
 - `store apple init <dir> --locale <l> [--locale <l>]... [--screenshots <dir>]` - Scaffold the metadata directory for a new app
-- `store apple lint <dir> [--screenshots <dir>] [--only texts,screenshots,review] [--release-notes <dir>] [--strict]` - Check a metadata directory offline
+- `store apple lint <dir> [--screenshots <dir>] [--creatives <dir>] [--only texts,screenshots,creatives,review] [--release-notes <dir>] [--strict]` - Check a metadata directory offline
 - `store apple listing locale add <locale>` - Add a locale to the version and the app info
 - `store apple listing locale remove <locale>` - Remove a locale from the version and the app info
 - `store apple listing set --locale <l> [--version <v>] [field flags]` - Change listing texts of one locale
 - `store apple listing show` - Show the listing texts per locale
+- `store apple placements delete <header|search> --locale <l> [--version <v>]` - Remove the header or search results image of one locale
+- `store apple placements list [--locale <l>] [--version <v>]` - List the header and search results images of a version
+- `store apple placements set <header|search> --locale <l> (<png|jpeg> | --asset <id>) [--version <v>]` - Show an image as header or search results image of one locale
 - `store apple previews delete --locale <l> --device <d> [--version <v>]` - Delete the app preview set of one locale and device
 - `store apple previews list [--locale <l>] [--device <d>] [--version <v>]` - List the app preview sets of a version
 - `store apple previews upload --locale <l> --device <d> [--version <v>] [--replace] [--poster-frame <timecode>] <video>...` - Upload app previews to the set of one locale and device
 - `store apple pull <dir> [--version <v>]` - Write the store listing into a metadata directory
-- `store apple push <dir> [--screenshots <dir>] [--version <v>] [--only texts,screenshots,review]` - Make App Store Connect match a metadata directory
+- `store apple push <dir> [--screenshots <dir>] [--creatives <dir>] [--version <v>] [--only texts,screenshots,creatives,review]` - Make App Store Connect match a metadata directory
 - `store apple release-notes set <version> (--dir <dir> | --locale <l> --text <text>)` - Set What's New of a version
 - `store apple review-info set [--version <v>] [field flags] [--attachment <file>]...` - Change the App Review information
 - `store apple review-info show [--version <v>]` - Show the App Review information
 - `store apple screenshots delete --locale <l> --device <d> [--version <v>]` - Delete the screenshot set of one locale and device
 - `store apple screenshots list [--locale <l>] [--device <d>] [--version <v>]` - List the screenshot sets of a version
 - `store apple screenshots upload --locale <l> [--device <d>] [--version <v>] [--replace] <png>...` - Upload screenshots to the set of one locale and device
-- `store apple submit <version|latest> [--build N|latest] [--metadata <dir>] [--screenshots <dir>] [--release-notes <dir>] [--release manual|after-approval|scheduled] [--release-date <time>]` - Do the whole App Store submission of a version
+- `store apple submit <version|latest> [--build N|latest] [--metadata <dir>] [--screenshots <dir>] [--creatives <dir>] [--release-notes <dir>] [--release manual|after-approval|scheduled] [--release-date <time>]` - Do the whole App Store submission of a version
 - `store apple testflight group add-build <group> <build>` - Add a build to a beta group
 - `store apple testflight group create <name>` - Create a beta group
 - `store apple testflight group list` - List the beta groups of the app

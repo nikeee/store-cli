@@ -247,6 +247,52 @@ Also the entry type of app previews.
 | `device` | string |
 | `action` | string |
 
+## LibraryAsset
+
+`checksum` is the MD5 store put into `fileName` on upload, empty for images uploaded another way; `state` is the asset library state.
+
+| Field | Type |
+|---|---|
+| `id` | string |
+| `fileName` | string |
+| `checksum` | string |
+| `width` | int |
+| `height` | int |
+| `state` | string |
+
+## AssetDeleted
+
+`action` is `delete`, or `skip` when there was no such asset.
+
+| Field | Type |
+|---|---|
+| `id` | string |
+| `action` | string |
+
+## CreativePlacement
+
+`placement` is `header` or `search`; `group` is Apple's placement group.
+
+| Field | Type |
+|---|---|
+| `id` | string |
+| `locale` | string |
+| `placement` | string |
+| `group` | string |
+| `state` | string |
+| `assetId` | string |
+| `fileName` | string |
+
+## PlacementsDeleted
+
+`action` is `delete`, or `skip` when there was no placement.
+
+| Field | Type |
+|---|---|
+| `locale` | string |
+| `placement` | string |
+| `action` | string |
+
 ## ReviewInfo
 
 `demoPassword` is `***` unless `--reveal` is given.

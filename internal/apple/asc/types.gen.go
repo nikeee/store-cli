@@ -643,6 +643,30 @@ type AppRelationshipsAndroidToIosAppMappingDetails struct {
 	Data  []ResourceIdentifier `json:"data,omitempty"`
 }
 
+// AppAssetLibrary is generated from components.schemas.AppAssetLibrary.
+type AppAssetLibrary struct {
+	Type          ResourceType                  `json:"type"`
+	ID            string                        `json:"id"`
+	Relationships *AppAssetLibraryRelationships `json:"relationships,omitempty"`
+	Links         *ResourceLinks                `json:"links,omitempty"`
+}
+
+// AppAssetLibraryRelationships is generated from AppAssetLibrary.relationships.
+type AppAssetLibraryRelationships struct {
+	Images *AppAssetLibraryRelationshipsImages `json:"images,omitempty"`
+	Videos *AppAssetLibraryRelationshipsVideos `json:"videos,omitempty"`
+}
+
+// AppAssetLibraryRelationshipsImages is generated from AppAssetLibraryRelationships.images.
+type AppAssetLibraryRelationshipsImages struct {
+	Links *RelationshipLinks `json:"links,omitempty"`
+}
+
+// AppAssetLibraryRelationshipsVideos is generated from AppAssetLibraryRelationships.videos.
+type AppAssetLibraryRelationshipsVideos struct {
+	Links *RelationshipLinks `json:"links,omitempty"`
+}
+
 // AppAssetLibraryAssetCategory is generated from components.schemas.AppAssetLibraryAssetCategory.
 type AppAssetLibraryAssetCategory string
 
@@ -667,6 +691,48 @@ const (
 	AppAssetLibraryAssetStateApproved             AppAssetLibraryAssetState = "APPROVED"
 	AppAssetLibraryAssetStateRejected             AppAssetLibraryAssetState = "REJECTED"
 	AppAssetLibraryAssetStateArchived             AppAssetLibraryAssetState = "ARCHIVED"
+)
+
+// AppAssetLibraryDisplayClass is generated from components.schemas.AppAssetLibraryDisplayClass.
+type AppAssetLibraryDisplayClass string
+
+const (
+	AppAssetLibraryDisplayClassDefault                          AppAssetLibraryDisplayClass = "DEFAULT"
+	AppAssetLibraryDisplayClassWatchUltra                       AppAssetLibraryDisplayClass = "WATCH_ULTRA"
+	AppAssetLibraryDisplayClassWatchSeries10                    AppAssetLibraryDisplayClass = "WATCH_SERIES_10"
+	AppAssetLibraryDisplayClassWatchSeries7                     AppAssetLibraryDisplayClass = "WATCH_SERIES_7"
+	AppAssetLibraryDisplayClassWatchSeries4                     AppAssetLibraryDisplayClass = "WATCH_SERIES_4"
+	AppAssetLibraryDisplayClassWatchSeries3                     AppAssetLibraryDisplayClass = "WATCH_SERIES_3"
+	AppAssetLibraryDisplayClassIphoneDuo                        AppAssetLibraryDisplayClass = "IPHONE_DUO"
+	AppAssetLibraryDisplayClassIphoneDynamicIslandLargeDisplay  AppAssetLibraryDisplayClass = "IPHONE_DYNAMIC_ISLAND_LARGE_DISPLAY"
+	AppAssetLibraryDisplayClassIphoneDynamicIslandMediumDisplay AppAssetLibraryDisplayClass = "IPHONE_DYNAMIC_ISLAND_MEDIUM_DISPLAY"
+	AppAssetLibraryDisplayClassIphoneFaceIDLargeDisplay         AppAssetLibraryDisplayClass = "IPHONE_FACE_ID_LARGE_DISPLAY"
+	AppAssetLibraryDisplayClassIphoneFaceIDMediumDisplay        AppAssetLibraryDisplayClass = "IPHONE_FACE_ID_MEDIUM_DISPLAY"
+	AppAssetLibraryDisplayClassIphoneHomeButtonLargeDisplay     AppAssetLibraryDisplayClass = "IPHONE_HOME_BUTTON_LARGE_DISPLAY"
+	AppAssetLibraryDisplayClassIphoneHomeButtonMediumDisplay    AppAssetLibraryDisplayClass = "IPHONE_HOME_BUTTON_MEDIUM_DISPLAY"
+	AppAssetLibraryDisplayClassIphoneHomeButton40Display        AppAssetLibraryDisplayClass = "IPHONE_HOME_BUTTON_40_DISPLAY"
+	AppAssetLibraryDisplayClassIphoneHomeButton35Display        AppAssetLibraryDisplayClass = "IPHONE_HOME_BUTTON_35_DISPLAY"
+	AppAssetLibraryDisplayClassIpad13Display                    AppAssetLibraryDisplayClass = "IPAD_13_DISPLAY"
+	AppAssetLibraryDisplayClassIpad11Display                    AppAssetLibraryDisplayClass = "IPAD_11_DISPLAY"
+	AppAssetLibraryDisplayClassIpad129Display                   AppAssetLibraryDisplayClass = "IPAD_129_DISPLAY"
+	AppAssetLibraryDisplayClassIpad105Display                   AppAssetLibraryDisplayClass = "IPAD_105_DISPLAY"
+	AppAssetLibraryDisplayClassIpad97Display                    AppAssetLibraryDisplayClass = "IPAD_97_DISPLAY"
+)
+
+// AppAssetLibraryFeature is generated from components.schemas.AppAssetLibraryFeature.
+type AppAssetLibraryFeature string
+
+const (
+	AppAssetLibraryFeatureAppStoreVersions         AppAssetLibraryFeature = "APP_STORE_VERSIONS"
+	AppAssetLibraryFeatureCustomProductPages       AppAssetLibraryFeature = "CUSTOM_PRODUCT_PAGES"
+	AppAssetLibraryFeatureProductPageOptimizations AppAssetLibraryFeature = "PRODUCT_PAGE_OPTIMIZATIONS"
+	AppAssetLibraryFeatureInAppEvents              AppAssetLibraryFeature = "IN_APP_EVENTS"
+	AppAssetLibraryFeatureInAppPurchases           AppAssetLibraryFeature = "IN_APP_PURCHASES"
+	AppAssetLibraryFeatureSubscriptions            AppAssetLibraryFeature = "SUBSCRIPTIONS"
+	AppAssetLibraryFeatureRetentionMessaging       AppAssetLibraryFeature = "RETENTION_MESSAGING"
+	AppAssetLibraryFeatureGameCenter               AppAssetLibraryFeature = "GAME_CENTER"
+	AppAssetLibraryFeatureAppClips                 AppAssetLibraryFeature = "APP_CLIPS"
+	AppAssetLibraryFeatureAppleAds                 AppAssetLibraryFeature = "APPLE_ADS"
 )
 
 // AppAssetLibraryImage is generated from components.schemas.AppAssetLibraryImage.
@@ -776,6 +842,42 @@ type AppAssetLibraryImageCommonAttributes struct {
 	StateDetails     []StateDetail                 `json:"stateDetails,omitempty"`
 }
 
+// AppAssetLibraryImageCreateRequest is generated from components.schemas.AppAssetLibraryImageCreateRequest.
+type AppAssetLibraryImageCreateRequest struct {
+	Data AppAssetLibraryImageCreateRequestData `json:"data"`
+}
+
+// AppAssetLibraryImageCreateRequestData is generated from AppAssetLibraryImageCreateRequest.data.
+type AppAssetLibraryImageCreateRequestData struct {
+	Type          ResourceType                                       `json:"type"`
+	Attributes    AppAssetLibraryImageCreateRequestDataAttributes    `json:"attributes"`
+	Relationships AppAssetLibraryImageCreateRequestDataRelationships `json:"relationships"`
+}
+
+// AppAssetLibraryImageCreateRequestDataAttributes is generated from AppAssetLibraryImageCreateRequestData.attributes.
+type AppAssetLibraryImageCreateRequestDataAttributes struct {
+	Category      AppAssetLibraryAssetCategory `json:"category"`
+	FileName      string                       `json:"fileName"`
+	FileSize      int64                        `json:"fileSize"`
+	ReferenceName Nullable[string]             `json:"referenceName,omitzero"`
+}
+
+// AppAssetLibraryImageCreateRequestDataRelationships is generated from AppAssetLibraryImageCreateRequestData.relationships.
+type AppAssetLibraryImageCreateRequestDataRelationships struct {
+	AssetLibrary AppAssetLibraryImageCreateRequestDataRelationshipsAssetLibrary `json:"assetLibrary"`
+	Placements   *AppAssetLibraryImageCreateRequestDataRelationshipsPlacements  `json:"placements,omitempty"`
+}
+
+// AppAssetLibraryImageCreateRequestDataRelationshipsAssetLibrary is generated from AppAssetLibraryImageCreateRequestDataRelationships.assetLibrary.
+type AppAssetLibraryImageCreateRequestDataRelationshipsAssetLibrary struct {
+	Data ResourceIdentifier `json:"data"`
+}
+
+// AppAssetLibraryImageCreateRequestDataRelationshipsPlacements is generated from AppAssetLibraryImageCreateRequestDataRelationships.placements.
+type AppAssetLibraryImageCreateRequestDataRelationshipsPlacements struct {
+	Data []ResourceIdentifier `json:"data,omitempty"`
+}
+
 // AppAssetLibraryImageFailedAttributes is generated from components.schemas.AppAssetLibraryImageFailedAttributes.
 type AppAssetLibraryImageFailedAttributes struct {
 	Category         *AppAssetLibraryAssetCategory `json:"category,omitempty"`
@@ -833,6 +935,32 @@ type AppAssetLibraryImageRejectedAttributes struct {
 	StateDetails     []StateDetail                 `json:"stateDetails,omitempty"`
 }
 
+// AppAssetLibraryImageResponse is generated from components.schemas.AppAssetLibraryImageResponse.
+type AppAssetLibraryImageResponse struct {
+	Data     AppAssetLibraryImage       `json:"data"`
+	Included []AppAssetLibraryPlacement `json:"included,omitempty"`
+	Links    DocumentLinks              `json:"links"`
+}
+
+// AppAssetLibraryImageUpdateRequest is generated from components.schemas.AppAssetLibraryImageUpdateRequest.
+type AppAssetLibraryImageUpdateRequest struct {
+	Data AppAssetLibraryImageUpdateRequestData `json:"data"`
+}
+
+// AppAssetLibraryImageUpdateRequestData is generated from AppAssetLibraryImageUpdateRequest.data.
+type AppAssetLibraryImageUpdateRequestData struct {
+	Type       ResourceType                                     `json:"type"`
+	ID         string                                           `json:"id"`
+	Attributes *AppAssetLibraryImageUpdateRequestDataAttributes `json:"attributes,omitempty"`
+}
+
+// AppAssetLibraryImageUpdateRequestDataAttributes is generated from AppAssetLibraryImageUpdateRequestData.attributes.
+type AppAssetLibraryImageUpdateRequestDataAttributes struct {
+	Archived      Nullable[bool]   `json:"archived,omitzero"`
+	ReferenceName Nullable[string] `json:"referenceName,omitzero"`
+	Uploaded      Nullable[bool]   `json:"uploaded,omitzero"`
+}
+
 // AppAssetLibraryImageUploadCompleteAttributes is generated from components.schemas.AppAssetLibraryImageUploadCompleteAttributes.
 type AppAssetLibraryImageUploadCompleteAttributes struct {
 	Category         *AppAssetLibraryAssetCategory `json:"category,omitempty"`
@@ -860,6 +988,14 @@ type AppAssetLibraryImageWaitingForReviewAttributes struct {
 	SpecID           *string                       `json:"specId,omitempty"`
 	State            AppAssetLibraryAssetState     `json:"state"`
 	StateDetails     []StateDetail                 `json:"stateDetails,omitempty"`
+}
+
+// AppAssetLibraryImagesResponse is generated from components.schemas.AppAssetLibraryImagesResponse.
+type AppAssetLibraryImagesResponse struct {
+	Data     []AppAssetLibraryImage     `json:"data"`
+	Included []AppAssetLibraryPlacement `json:"included,omitempty"`
+	Links    PagedDocumentLinks         `json:"links"`
+	Meta     *PagingInformation         `json:"meta,omitempty"`
 }
 
 // AppAssetLibraryMediaType is generated from components.schemas.AppAssetLibraryMediaType.
@@ -938,6 +1074,64 @@ type AppAssetLibraryPlacementCommonRelationships struct {
 	AppStoreVersionExperimentTreatmentLocalization *AppAssetLibraryPlacementCommonRelationshipsAppStoreVersionExperimentTreatmentLocalization `json:"appStoreVersionExperimentTreatmentLocalization,omitempty"`
 }
 
+// AppAssetLibraryPlacementCreateRequest is generated from components.schemas.AppAssetLibraryPlacementCreateRequest.
+type AppAssetLibraryPlacementCreateRequest struct {
+	Data AppAssetLibraryPlacementCreateRequestData `json:"data"`
+}
+
+// AppAssetLibraryPlacementCreateRequestData is generated from AppAssetLibraryPlacementCreateRequest.data.
+type AppAssetLibraryPlacementCreateRequestData struct {
+	Type          ResourceType                                            `json:"type"`
+	Attributes    *AppAssetLibraryPlacementCreateRequestDataAttributes    `json:"attributes,omitempty"`
+	Relationships *AppAssetLibraryPlacementCreateRequestDataRelationships `json:"relationships,omitempty"`
+}
+
+// AppAssetLibraryPlacementCreateRequestDataAttributes is generated from AppAssetLibraryPlacementCreateRequestData.attributes.
+type AppAssetLibraryPlacementCreateRequestDataAttributes struct {
+	PlacementType  Nullable[AppAssetLibraryPlacementType] `json:"placementType,omitzero"`
+	PlacementGroup Nullable[string]                       `json:"placementGroup,omitzero"`
+}
+
+// AppAssetLibraryPlacementCreateRequestDataRelationships is generated from AppAssetLibraryPlacementCreateRequestData.relationships.
+type AppAssetLibraryPlacementCreateRequestDataRelationships struct {
+	Image                                          *AppAssetLibraryPlacementCreateRequestDataRelationshipsImage                                          `json:"image,omitempty"`
+	Video                                          *AppAssetLibraryPlacementCreateRequestDataRelationshipsVideo                                          `json:"video,omitempty"`
+	AppEventLocalization                           *AppAssetLibraryPlacementCreateRequestDataRelationshipsAppEventLocalization                           `json:"appEventLocalization,omitempty"`
+	AppStoreVersionLocalization                    *AppAssetLibraryPlacementCreateRequestDataRelationshipsAppStoreVersionLocalization                    `json:"appStoreVersionLocalization,omitempty"`
+	AppCustomProductPageLocalization               *AppAssetLibraryPlacementCreateRequestDataRelationshipsAppCustomProductPageLocalization               `json:"appCustomProductPageLocalization,omitempty"`
+	AppStoreVersionExperimentTreatmentLocalization *AppAssetLibraryPlacementCreateRequestDataRelationshipsAppStoreVersionExperimentTreatmentLocalization `json:"appStoreVersionExperimentTreatmentLocalization,omitempty"`
+}
+
+// AppAssetLibraryPlacementCreateRequestDataRelationshipsImage is generated from AppAssetLibraryPlacementCreateRequestDataRelationships.image.
+type AppAssetLibraryPlacementCreateRequestDataRelationshipsImage struct {
+	Data *ResourceIdentifier `json:"data,omitempty"`
+}
+
+// AppAssetLibraryPlacementCreateRequestDataRelationshipsVideo is generated from AppAssetLibraryPlacementCreateRequestDataRelationships.video.
+type AppAssetLibraryPlacementCreateRequestDataRelationshipsVideo struct {
+	Data *ResourceIdentifier `json:"data,omitempty"`
+}
+
+// AppAssetLibraryPlacementCreateRequestDataRelationshipsAppEventLocalization is generated from AppAssetLibraryPlacementCreateRequestDataRelationships.appEventLocalization.
+type AppAssetLibraryPlacementCreateRequestDataRelationshipsAppEventLocalization struct {
+	Data *ResourceIdentifier `json:"data,omitempty"`
+}
+
+// AppAssetLibraryPlacementCreateRequestDataRelationshipsAppStoreVersionLocalization is generated from AppAssetLibraryPlacementCreateRequestDataRelationships.appStoreVersionLocalization.
+type AppAssetLibraryPlacementCreateRequestDataRelationshipsAppStoreVersionLocalization struct {
+	Data *ResourceIdentifier `json:"data,omitempty"`
+}
+
+// AppAssetLibraryPlacementCreateRequestDataRelationshipsAppCustomProductPageLocalization is generated from AppAssetLibraryPlacementCreateRequestDataRelationships.appCustomProductPageLocalization.
+type AppAssetLibraryPlacementCreateRequestDataRelationshipsAppCustomProductPageLocalization struct {
+	Data *ResourceIdentifier `json:"data,omitempty"`
+}
+
+// AppAssetLibraryPlacementCreateRequestDataRelationshipsAppStoreVersionExperimentTreatmentLocalization is generated from AppAssetLibraryPlacementCreateRequestDataRelationships.appStoreVersionExperimentTreatmentLocalization.
+type AppAssetLibraryPlacementCreateRequestDataRelationshipsAppStoreVersionExperimentTreatmentLocalization struct {
+	Data *ResourceIdentifier `json:"data,omitempty"`
+}
+
 // AppAssetLibraryPlacementImageRelationships is generated from components.schemas.AppAssetLibraryPlacementImageRelationships.
 type AppAssetLibraryPlacementImageRelationships struct {
 	AppEventLocalization                           *AppAssetLibraryPlacementCommonRelationshipsAppEventLocalization                           `json:"appEventLocalization,omitempty"`
@@ -945,6 +1139,27 @@ type AppAssetLibraryPlacementImageRelationships struct {
 	AppCustomProductPageLocalization               *AppAssetLibraryPlacementCommonRelationshipsAppCustomProductPageLocalization               `json:"appCustomProductPageLocalization,omitempty"`
 	AppStoreVersionExperimentTreatmentLocalization *AppAssetLibraryPlacementCommonRelationshipsAppStoreVersionExperimentTreatmentLocalization `json:"appStoreVersionExperimentTreatmentLocalization,omitempty"`
 	Image                                          *AppAssetLibraryPlacementImageRelationshipsImage                                           `json:"image,omitempty"`
+}
+
+// AppAssetLibraryPlacementPlatform is generated from components.schemas.AppAssetLibraryPlacementPlatform.
+type AppAssetLibraryPlacementPlatform string
+
+const (
+	AppAssetLibraryPlacementPlatformIphoneAppStore    AppAssetLibraryPlacementPlatform = "IPHONE_APP_STORE"
+	AppAssetLibraryPlacementPlatformIpadAppStore      AppAssetLibraryPlacementPlatform = "IPAD_APP_STORE"
+	AppAssetLibraryPlacementPlatformWatchAppStore     AppAssetLibraryPlacementPlatform = "WATCH_APP_STORE"
+	AppAssetLibraryPlacementPlatformImessageAppStore  AppAssetLibraryPlacementPlatform = "IMESSAGE_APP_STORE"
+	AppAssetLibraryPlacementPlatformVisionProAppStore AppAssetLibraryPlacementPlatform = "VISION_PRO_APP_STORE"
+	AppAssetLibraryPlacementPlatformMacAppStore       AppAssetLibraryPlacementPlatform = "MAC_APP_STORE"
+	AppAssetLibraryPlacementPlatformTvAppStore        AppAssetLibraryPlacementPlatform = "TV_APP_STORE"
+	AppAssetLibraryPlacementPlatformAny               AppAssetLibraryPlacementPlatform = "ANY"
+)
+
+// AppAssetLibraryPlacementResponse is generated from components.schemas.AppAssetLibraryPlacementResponse.
+type AppAssetLibraryPlacementResponse struct {
+	Data     AppAssetLibraryPlacement `json:"data"`
+	Included []IncludedResource       `json:"included,omitempty"`
+	Links    DocumentLinks            `json:"links"`
 }
 
 // AppAssetLibraryPlacementState is generated from components.schemas.AppAssetLibraryPlacementState.
@@ -983,6 +1198,148 @@ type AppAssetLibraryPlacementVideoRelationships struct {
 	AppCustomProductPageLocalization               *AppAssetLibraryPlacementCommonRelationshipsAppCustomProductPageLocalization               `json:"appCustomProductPageLocalization,omitempty"`
 	AppStoreVersionExperimentTreatmentLocalization *AppAssetLibraryPlacementCommonRelationshipsAppStoreVersionExperimentTreatmentLocalization `json:"appStoreVersionExperimentTreatmentLocalization,omitempty"`
 	Video                                          *AppAssetLibraryPlacementVideoRelationshipsVideo                                           `json:"video,omitempty"`
+}
+
+// AppAssetLibraryPlacementsResponse is generated from components.schemas.AppAssetLibraryPlacementsResponse.
+type AppAssetLibraryPlacementsResponse struct {
+	Data     []AppAssetLibraryPlacement `json:"data"`
+	Included []IncludedResource         `json:"included,omitempty"`
+	Links    PagedDocumentLinks         `json:"links"`
+	Meta     *PagingInformation         `json:"meta,omitempty"`
+}
+
+// AppAssetLibraryRefDataResponse is generated from components.schemas.AppAssetLibraryRefDataResponse.
+type AppAssetLibraryRefDataResponse struct {
+	Data  []AppAssetLibraryRefDatum `json:"data"`
+	Links PagedDocumentLinks        `json:"links"`
+	Meta  *PagingInformation        `json:"meta,omitempty"`
+}
+
+// AppAssetLibraryRefDatum is generated from components.schemas.AppAssetLibraryRefDatum.
+type AppAssetLibraryRefDatum struct {
+	Type       ResourceType                       `json:"type"`
+	ID         string                             `json:"id"`
+	Attributes *AppAssetLibraryRefDatumAttributes `json:"attributes,omitempty"`
+	Links      *ResourceLinks                     `json:"links,omitempty"`
+}
+
+// AppAssetLibraryRefDatumAttributes is generated from AppAssetLibraryRefDatum.attributes.
+type AppAssetLibraryRefDatumAttributes struct {
+	Features               []AppAssetLibraryRefDatumAttributesFeaturesItem               `json:"features,omitempty"`
+	PlacementProfileGroups []AppAssetLibraryRefDatumAttributesPlacementProfileGroupsItem `json:"placementProfileGroups,omitempty"`
+	ImageSpecs             []AppAssetLibraryRefDatumAttributesImageSpecsItem             `json:"imageSpecs,omitempty"`
+	VideoSpecs             []AppAssetLibraryRefDatumAttributesVideoSpecsItem             `json:"videoSpecs,omitempty"`
+	PlacementTypes         []AppAssetLibraryRefDatumAttributesPlacementTypesItem         `json:"placementTypes,omitempty"`
+	DisplayClasses         []AppAssetLibraryRefDatumAttributesDisplayClassesItem         `json:"displayClasses,omitempty"`
+}
+
+// AppAssetLibraryRefDatumAttributesFeaturesItem is generated from AppAssetLibraryRefDatumAttributes.features.items.
+type AppAssetLibraryRefDatumAttributesFeaturesItem struct {
+	FeatureID         *AppAssetLibraryFeature                                              `json:"featureId,omitempty"`
+	PlacementPolicies []AppAssetLibraryRefDatumAttributesFeaturesItemPlacementPoliciesItem `json:"placementPolicies,omitempty"`
+}
+
+// AppAssetLibraryRefDatumAttributesFeaturesItemPlacementPoliciesItem is generated from AppAssetLibraryRefDatumAttributesFeaturesItem.placementPolicies.items.
+type AppAssetLibraryRefDatumAttributesFeaturesItemPlacementPoliciesItem struct {
+	PlacementType *AppAssetLibraryPlacementType                                                       `json:"placementType,omitempty"`
+	GroupLimits   []AppAssetLibraryRefDatumAttributesFeaturesItemPlacementPoliciesItemGroupLimitsItem `json:"groupLimits,omitempty"`
+}
+
+// AppAssetLibraryRefDatumAttributesFeaturesItemPlacementPoliciesItemGroupLimitsItem is generated from AppAssetLibraryRefDatumAttributesFeaturesItemPlacementPoliciesItem.groupLimits.items.
+type AppAssetLibraryRefDatumAttributesFeaturesItemPlacementPoliciesItemGroupLimitsItem struct {
+	GroupIds []string `json:"groupIds,omitempty"`
+	MaxCount *int     `json:"maxCount,omitempty"`
+}
+
+// AppAssetLibraryRefDatumAttributesPlacementProfileGroupsItem is generated from AppAssetLibraryRefDatumAttributes.placementProfileGroups.items.
+type AppAssetLibraryRefDatumAttributesPlacementProfileGroupsItem struct {
+	PlacementProfileGroupID *string                           `json:"placementProfileGroupId,omitempty"`
+	Platform                *AppAssetLibraryPlacementPlatform `json:"platform,omitempty"`
+	DisplayClassID          *AppAssetLibraryDisplayClass      `json:"displayClassId,omitempty"`
+}
+
+// AppAssetLibraryRefDatumAttributesImageSpecsItem is generated from AppAssetLibraryRefDatumAttributes.imageSpecs.items.
+type AppAssetLibraryRefDatumAttributesImageSpecsItem struct {
+	SpecID                   *string                                                    `json:"specId,omitempty"`
+	ShortName                *string                                                    `json:"shortName,omitempty"`
+	Dimensions               *AppAssetLibraryRefDatumAttributesImageSpecsItemDimensions `json:"dimensions,omitempty"`
+	AspectRatio              *string                                                    `json:"aspectRatio,omitempty"`
+	CompatiblePlacementTypes []AppAssetLibraryPlacementType                             `json:"compatiblePlacementTypes,omitempty"`
+	AlphaAllowed             *bool                                                      `json:"alphaAllowed,omitempty"`
+	FileExtensions           []string                                                   `json:"fileExtensions,omitempty"`
+	MaxFileSize              *int64                                                     `json:"maxFileSize,omitempty"`
+	MimeTypes                []string                                                   `json:"mimeTypes,omitempty"`
+	UniversalAsset           *bool                                                      `json:"universalAsset,omitempty"`
+}
+
+// AppAssetLibraryRefDatumAttributesImageSpecsItemDimensions is generated from AppAssetLibraryRefDatumAttributesImageSpecsItem.dimensions.
+type AppAssetLibraryRefDatumAttributesImageSpecsItemDimensions struct {
+	MinWidth  *int `json:"minWidth,omitempty"`
+	MaxWidth  *int `json:"maxWidth,omitempty"`
+	MinHeight *int `json:"minHeight,omitempty"`
+	MaxHeight *int `json:"maxHeight,omitempty"`
+}
+
+// AppAssetLibraryRefDatumAttributesVideoSpecsItem is generated from AppAssetLibraryRefDatumAttributes.videoSpecs.items.
+type AppAssetLibraryRefDatumAttributesVideoSpecsItem struct {
+	SpecID                   *string                                                         `json:"specId,omitempty"`
+	ShortName                *string                                                         `json:"shortName,omitempty"`
+	Dimensions               *AppAssetLibraryRefDatumAttributesVideoSpecsItemDimensions      `json:"dimensions,omitempty"`
+	AspectRatio              *string                                                         `json:"aspectRatio,omitempty"`
+	CompatiblePlacementTypes []AppAssetLibraryPlacementType                                  `json:"compatiblePlacementTypes,omitempty"`
+	FrameRates               []AppAssetLibraryRefDatumAttributesVideoSpecsItemFrameRatesItem `json:"frameRates,omitempty"`
+	Duration                 *AppAssetLibraryRefDatumAttributesVideoSpecsItemDuration        `json:"duration,omitempty"`
+	AudioRequired            *bool                                                           `json:"audioRequired,omitempty"`
+	FileExtensions           []string                                                        `json:"fileExtensions,omitempty"`
+	MaxFileSize              *int64                                                          `json:"maxFileSize,omitempty"`
+	MimeTypes                []string                                                        `json:"mimeTypes,omitempty"`
+	UniversalAsset           *bool                                                           `json:"universalAsset,omitempty"`
+}
+
+// AppAssetLibraryRefDatumAttributesVideoSpecsItemDimensions is generated from AppAssetLibraryRefDatumAttributesVideoSpecsItem.dimensions.
+type AppAssetLibraryRefDatumAttributesVideoSpecsItemDimensions struct {
+	MinWidth  *int `json:"minWidth,omitempty"`
+	MaxWidth  *int `json:"maxWidth,omitempty"`
+	MinHeight *int `json:"minHeight,omitempty"`
+	MaxHeight *int `json:"maxHeight,omitempty"`
+}
+
+// AppAssetLibraryRefDatumAttributesVideoSpecsItemFrameRatesItem is generated from AppAssetLibraryRefDatumAttributesVideoSpecsItem.frameRates.items.
+type AppAssetLibraryRefDatumAttributesVideoSpecsItemFrameRatesItem struct {
+	MinFps *int `json:"minFps,omitempty"`
+	MaxFps *int `json:"maxFps,omitempty"`
+}
+
+// AppAssetLibraryRefDatumAttributesVideoSpecsItemDuration is generated from AppAssetLibraryRefDatumAttributesVideoSpecsItem.duration.
+type AppAssetLibraryRefDatumAttributesVideoSpecsItemDuration struct {
+	Min *string `json:"min,omitempty"`
+	Max *string `json:"max,omitempty"`
+}
+
+// AppAssetLibraryRefDatumAttributesPlacementTypesItem is generated from AppAssetLibraryRefDatumAttributes.placementTypes.items.
+type AppAssetLibraryRefDatumAttributesPlacementTypesItem struct {
+	PlacementTypeID        *AppAssetLibraryPlacementType                                         `json:"placementTypeId,omitempty"`
+	AcceptsAssetCategories []AppAssetLibraryAssetCategory                                        `json:"acceptsAssetCategories,omitempty"`
+	SpecMappings           []AppAssetLibraryRefDatumAttributesPlacementTypesItemSpecMappingsItem `json:"specMappings,omitempty"`
+}
+
+// AppAssetLibraryRefDatumAttributesPlacementTypesItemSpecMappingsItem is generated from AppAssetLibraryRefDatumAttributesPlacementTypesItem.specMappings.items.
+type AppAssetLibraryRefDatumAttributesPlacementTypesItemSpecMappingsItem struct {
+	PlacementGroupID *string  `json:"placementGroupId,omitempty"`
+	Specs            []string `json:"specs,omitempty"`
+}
+
+// AppAssetLibraryRefDatumAttributesDisplayClassesItem is generated from AppAssetLibraryRefDatumAttributes.displayClasses.items.
+type AppAssetLibraryRefDatumAttributesDisplayClassesItem struct {
+	DisplayClassID   *AppAssetLibraryDisplayClass `json:"displayClassId,omitempty"`
+	DeviceFamily     *DeviceFamily                `json:"deviceFamily,omitempty"`
+	ScreenDimensions []string                     `json:"screenDimensions,omitempty"`
+}
+
+// AppAssetLibraryResponse is generated from components.schemas.AppAssetLibraryResponse.
+type AppAssetLibraryResponse struct {
+	Data  AppAssetLibrary `json:"data"`
+	Links DocumentLinks   `json:"links"`
 }
 
 // AppAssetLibraryVideo is generated from components.schemas.AppAssetLibraryVideo.
@@ -1625,6 +1982,57 @@ type AppEventRelationships struct {
 
 // AppEventRelationshipsLocalizations is generated from AppEventRelationships.localizations.
 type AppEventRelationshipsLocalizations struct {
+	Links *RelationshipLinks   `json:"links,omitempty"`
+	Meta  *PagingInformation   `json:"meta,omitempty"`
+	Data  []ResourceIdentifier `json:"data,omitempty"`
+}
+
+// AppEventLocalization is generated from components.schemas.AppEventLocalization.
+type AppEventLocalization struct {
+	Type          ResourceType                       `json:"type"`
+	ID            string                             `json:"id"`
+	Attributes    *AppEventLocalizationAttributes    `json:"attributes,omitempty"`
+	Relationships *AppEventLocalizationRelationships `json:"relationships,omitempty"`
+	Links         *ResourceLinks                     `json:"links,omitempty"`
+}
+
+// AppEventLocalizationAttributes is generated from AppEventLocalization.attributes.
+type AppEventLocalizationAttributes struct {
+	Locale           *string `json:"locale,omitempty"`
+	Name             *string `json:"name,omitempty"`
+	ShortDescription *string `json:"shortDescription,omitempty"`
+	LongDescription  *string `json:"longDescription,omitempty"`
+}
+
+// AppEventLocalizationRelationships is generated from AppEventLocalization.relationships.
+type AppEventLocalizationRelationships struct {
+	AppEvent            *AppEventLocalizationRelationshipsAppEvent            `json:"appEvent,omitempty"`
+	AppEventScreenshots *AppEventLocalizationRelationshipsAppEventScreenshots `json:"appEventScreenshots,omitempty"`
+	AppEventVideoClips  *AppEventLocalizationRelationshipsAppEventVideoClips  `json:"appEventVideoClips,omitempty"`
+	Placements          *AppEventLocalizationRelationshipsPlacements          `json:"placements,omitempty"`
+}
+
+// AppEventLocalizationRelationshipsAppEvent is generated from AppEventLocalizationRelationships.appEvent.
+type AppEventLocalizationRelationshipsAppEvent struct {
+	Data *ResourceIdentifier `json:"data,omitempty"`
+}
+
+// AppEventLocalizationRelationshipsAppEventScreenshots is generated from AppEventLocalizationRelationships.appEventScreenshots.
+type AppEventLocalizationRelationshipsAppEventScreenshots struct {
+	Links *RelationshipLinks   `json:"links,omitempty"`
+	Meta  *PagingInformation   `json:"meta,omitempty"`
+	Data  []ResourceIdentifier `json:"data,omitempty"`
+}
+
+// AppEventLocalizationRelationshipsAppEventVideoClips is generated from AppEventLocalizationRelationships.appEventVideoClips.
+type AppEventLocalizationRelationshipsAppEventVideoClips struct {
+	Links *RelationshipLinks   `json:"links,omitempty"`
+	Meta  *PagingInformation   `json:"meta,omitempty"`
+	Data  []ResourceIdentifier `json:"data,omitempty"`
+}
+
+// AppEventLocalizationRelationshipsPlacements is generated from AppEventLocalizationRelationships.placements.
+type AppEventLocalizationRelationshipsPlacements struct {
 	Links *RelationshipLinks   `json:"links,omitempty"`
 	Meta  *PagingInformation   `json:"meta,omitempty"`
 	Data  []ResourceIdentifier `json:"data,omitempty"`
@@ -6164,8 +6572,10 @@ const (
 	ResourceTypeAlternativeDistributionPackageVersions          ResourceType = "alternativeDistributionPackageVersions"
 	ResourceTypeAlternativeDistributionPackages                 ResourceType = "alternativeDistributionPackages"
 	ResourceTypeAndroidToIosAppMappingDetails                   ResourceType = "androidToIosAppMappingDetails"
+	ResourceTypeAppAssetLibraries                               ResourceType = "appAssetLibraries"
 	ResourceTypeAppAssetLibraryImages                           ResourceType = "appAssetLibraryImages"
 	ResourceTypeAppAssetLibraryPlacements                       ResourceType = "appAssetLibraryPlacements"
+	ResourceTypeAppAssetLibraryRefData                          ResourceType = "appAssetLibraryRefData"
 	ResourceTypeAppAssetLibraryVideos                           ResourceType = "appAssetLibraryVideos"
 	ResourceTypeAppCategories                                   ResourceType = "appCategories"
 	ResourceTypeAppClipAppStoreReviewDetails                    ResourceType = "appClipAppStoreReviewDetails"
@@ -6179,6 +6589,8 @@ const (
 	ResourceTypeAppEncryptionDeclarationDocuments               ResourceType = "appEncryptionDeclarationDocuments"
 	ResourceTypeAppEncryptionDeclarations                       ResourceType = "appEncryptionDeclarations"
 	ResourceTypeAppEventLocalizations                           ResourceType = "appEventLocalizations"
+	ResourceTypeAppEventScreenshots                             ResourceType = "appEventScreenshots"
+	ResourceTypeAppEventVideoClips                              ResourceType = "appEventVideoClips"
 	ResourceTypeAppEvents                                       ResourceType = "appEvents"
 	ResourceTypeAppInfoLocalizations                            ResourceType = "appInfoLocalizations"
 	ResourceTypeAppInfos                                        ResourceType = "appInfos"

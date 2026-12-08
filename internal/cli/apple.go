@@ -34,7 +34,7 @@ func newAppleCmd(d Deps) *cobra.Command {
 		}
 		return nil
 	}
-	cmd.AddCommand(newAppleAuthCmd(d), newAppleAppCmd(d), newAppleBuildCmd(d), newAppleTestflightCmd(d), newAppleVersionCmd(d), newAppleListingCmd(d), newAppleReleaseNotesCmd(d), newAppleScreenshotsCmd(d), newApplePreviewsCmd(d), newAppleReviewInfoCmd(d),
+	cmd.AddCommand(newAppleAuthCmd(d), newAppleAppCmd(d), newAppleBuildCmd(d), newAppleTestflightCmd(d), newAppleVersionCmd(d), newAppleListingCmd(d), newAppleReleaseNotesCmd(d), newAppleScreenshotsCmd(d), newApplePreviewsCmd(d), newAppleAssetsCmd(d), newApplePlacementsCmd(d), newAppleReviewInfoCmd(d),
 		newAppleInitCmd(), newAppleLintCmd(), newApplePushCmd(), newApplePullCmd(), newAppleSubmitCmd())
 	return cmd
 }

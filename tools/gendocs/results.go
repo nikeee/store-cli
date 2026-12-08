@@ -53,6 +53,10 @@ var resultTypes = []resultType{
 	rt[apple.ScreenshotsDeleted]("ScreenshotsDeleted", "`action` is `delete`, or `skip` when there was no set."),
 	rt[apple.PreviewSet]("PreviewSet", ""),
 	rt[apple.PreviewsDeleted]("PreviewsDeleted", "`action` is `delete`, or `skip` when there was no set."),
+	rt[apple.LibraryAsset]("LibraryAsset", "`checksum` is the MD5 store put into `fileName` on upload, empty for images uploaded another way; `state` is the asset library state."),
+	rt[apple.AssetDeleted]("AssetDeleted", "`action` is `delete`, or `skip` when there was no such asset."),
+	rt[apple.CreativePlacement]("CreativePlacement", "`placement` is `header` or `search`; `group` is Apple's placement group."),
+	rt[apple.PlacementsDeleted]("PlacementsDeleted", "`action` is `delete`, or `skip` when there was no placement."),
 	rt[apple.ReviewInfo]("ReviewInfo", "`demoPassword` is `"+metadata.Mask+"` unless `--reveal` is given."),
 	rt[apple.PullResult]("ApplePullResult", ""),
 	rt[metadata.Plan]("Plan", "Used by `push` and by `--dry-run`."),
@@ -128,6 +132,9 @@ func resultsPage() string {
 		b.WriteString("| Field | Type |\n|---|---|\n")
 		for i := range r.Type.NumField() {
 			f := r.Type.Field(i)
+			if !f.IsExported() {
+				continue // not part of the JSON
+			}
 			name, opts, _ := strings.Cut(f.Tag.Get("json"), ",")
 			typ := typeName(f.Type, known)
 			if opts == "omitempty" {

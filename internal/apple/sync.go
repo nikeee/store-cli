@@ -20,11 +20,12 @@ import (
 const (
 	partTexts       = "texts"
 	partScreenshots = "screenshots"
+	partCreatives   = "creatives"
 	partReview      = "review"
 )
 
 // PushParts are the valid values of PushOptions.Only.
-var PushParts = []string{partTexts, partScreenshots, partReview}
+var PushParts = []string{partTexts, partScreenshots, partCreatives, partReview}
 
 // nameFile is the metadata file of the app name, which cannot be cleared.
 const nameFile = "name.txt"
@@ -33,6 +34,7 @@ const nameFile = "name.txt"
 type PushOptions struct {
 	Dir            string   // metadata directory (fastlane layout)
 	ScreenshotsDir string   // "" means <Dir>/../screenshots
+	CreativesDir   string   // header and search results images; "" means <Dir>/../creatives
 	Version        string   // "" means the one editable version of Platform
 	Platform       string   // --platform value: ios, macos, tvos or visionos
 	Only           []string // parts to push (PushParts); empty means all
@@ -41,10 +43,15 @@ type PushOptions struct {
 
 // screenshotsRoot is the screenshots directory given, else <dir>/../screenshots.
 func screenshotsRoot(dir, given string) string {
+	return siblingDir(dir, given, "screenshots")
+}
+
+// siblingDir is given, else <dir>/../<name>.
+func siblingDir(dir, given, name string) string {
 	if given != "" {
 		return given
 	}
-	return filepath.Join(dir, "..", "screenshots")
+	return filepath.Join(dir, "..", name)
 }
 
 // PushInput is a metadata directory and its screenshots, read and validated
@@ -54,6 +61,8 @@ type PushInput struct {
 	locales map[string]metadata.Texts
 	review  metadata.Texts
 	shots   map[string]map[string][]string // locale -> device alias -> files
+	// creatives is locale -> creative name -> file (header.png, search.png)
+	creatives map[string]map[string]string
 }
 
 // ReadPushDir reads the directories of o and checks every text and image that
@@ -99,6 +108,12 @@ func readPushDir(o PushOptions, c *clierr.Collector) (*PushInput, error) {
 			return nil, err
 		}
 	}
+	if in.pushes(partCreatives) {
+		// A missing creatives directory means no header and search results images.
+		if in.creatives, err = media.ScanAppleCreatives(siblingDir(o.Dir, o.CreativesDir, "creatives"), c); err != nil {
+			return nil, err
+		}
+	}
 	return in, nil
 }
 
@@ -107,7 +122,7 @@ func (in *PushInput) pushes(part string) bool {
 }
 
 // validate adds to c the problems of the texts (lengths and values) and of
-// the screenshots (format, alpha channel, size and count).
+// the screenshots and creatives (format, alpha channel, size and count).
 func (in *PushInput) validate(c *clierr.Collector) {
 	name, ok := metadata.FieldByFile(metadata.AppleFields, nameFile)
 	if !ok {
@@ -131,6 +146,13 @@ func (in *PushInput) validate(c *clierr.Collector) {
 			}
 		}
 	}
+	for _, l := range slices.Sorted(maps.Keys(in.creatives)) {
+		for _, cr := range media.Creatives {
+			if p, ok := in.creatives[l][cr.Name]; ok {
+				c.Add(media.ValidateAppleCreative(p, cr))
+			}
+		}
+	}
 }
 
 // PushPlan is a computed push: the plan to show and what ApplyPush sends.
@@ -138,11 +160,20 @@ type PushPlan struct {
 	// Plan lists the changes in the order ApplyPush sends them, secrets masked.
 	Plan metadata.Plan
 
-	app     App
-	version Version
-	texts   []metadata.Change // app info level of every locale, then version level
-	review  []metadata.Change
-	shots   []shotSync
+	app       App
+	version   Version
+	texts     []metadata.Change // app info level of every locale, then version level
+	review    []metadata.Change
+	shots     []shotSync
+	creatives []creativeSync
+	lib       *library // read once for planning and applying the creatives
+}
+
+// creativeSync is a header or search results placement that ApplyPush sets.
+type creativeSync struct {
+	change   metadata.Change
+	creative media.Creative
+	want     wanted
 }
 
 // shotSync is a screenshot set that ApplyPush replaces with paths.
@@ -154,14 +185,15 @@ type shotSync struct {
 
 // PlanPush resolves the target version (PushOptions.Version, else the one
 // editable version) and compares the input with it: the texts per locale and
-// level, the App Review information and the screenshots per locale and
-// device. It only reads. Unchanged values are not part of the plan.
+// level, the App Review information, the screenshots per locale and device
+// and the header and search results per locale. It only reads. Unchanged
+// values are not part of the plan.
 func (s *Service) PlanPush(ctx context.Context, app App, in *PushInput) (*PushPlan, error) {
 	v, err := s.pushVersion(ctx, app, in.opts)
 	if err != nil {
 		return nil, err
 	}
-	p := &PushPlan{app: app, version: v}
+	p := &PushPlan{app: app, version: v, lib: &library{app: app, platform: v.Platform}}
 	if p.texts, err = s.planTexts(ctx, app, v, in.locales); err != nil {
 		return nil, err
 	}
@@ -171,10 +203,16 @@ func (s *Service) PlanPush(ctx context.Context, app App, in *PushInput) (*PushPl
 	if p.shots, err = s.planScreenshots(ctx, v, in.shots, p.texts); err != nil {
 		return nil, err
 	}
+	if p.creatives, err = s.planCreatives(ctx, p.lib, v, in.creatives, p.texts); err != nil {
+		return nil, err
+	}
 	changes := append([]metadata.Change{}, p.texts...)
 	changes = append(changes, p.review...)
 	for _, sh := range p.shots {
 		changes = append(changes, sh.change)
+	}
+	for _, cs := range p.creatives {
+		changes = append(changes, cs.change)
 	}
 	p.Plan = metadata.Plan{Changes: metadata.MaskSecrets(metadata.AppleReviewFields, changes)}
 	return p, nil
@@ -324,16 +362,60 @@ func (s *Service) planScreenshots(ctx context.Context, v Version, local map[stri
 	return out, nil
 }
 
+// planCreatives compares the local header and search results files per
+// locale with the placements of v, like planScreenshots.
+func (s *Service) planCreatives(ctx context.Context, lib *library, v Version, local map[string]map[string]string, texts []metadata.Change) ([]creativeSync, error) {
+	if len(local) == 0 {
+		return nil, nil
+	}
+	ids, err := s.VersionLocalizationIDs(ctx, v)
+	if err != nil {
+		return nil, err
+	}
+	var out []creativeSync
+	for _, l := range slices.Sorted(maps.Keys(local)) {
+		id, exists := ids[l]
+		createdByTexts := slices.ContainsFunc(texts, func(c metadata.Change) bool {
+			return c.Scope == string(metadata.LevelVersion) && c.Locale == l
+		})
+		if !exists && !createdByTexts {
+			return nil, noLocalization(v, l)
+		}
+		for _, cr := range media.Creatives {
+			path, ok := local[l][cr.Name]
+			if !ok {
+				continue
+			}
+			// validated by ReadPushDir
+			w, err := wantedFile(path)
+			if err != nil {
+				return nil, err
+			}
+			change := metadata.Change{Action: metadata.ActionCreate, Scope: placementsScope, Locale: l, Field: cr.Name, New: w.name}
+			if exists {
+				if change, err = s.syncPlacement(ctx, lib, id, l, cr, w, defaultAssetTimeout, true); err != nil {
+					return nil, err
+				}
+			}
+			if change.Action != metadata.ActionSkip {
+				out = append(out, creativeSync{change: change, creative: cr, want: w})
+			}
+		}
+	}
+	return out, nil
+}
+
 // changeKey identifies a change within a plan.
 type changeKey struct{ scope, locale, field string }
 
 func keyOf(c metadata.Change) changeKey { return changeKey{c.Scope, c.Locale, c.Field} }
 
 // ApplyPush sends the changes of p in this order: app info texts, version
-// texts, App Review information, screenshots. It returns the plan with the
-// action of every applied change and skip for the others. On an error it
-// stops; the error says how many changes were applied. A screenshot set that
-// was changed before the error keeps its action and is reported incomplete.
+// texts, App Review information, screenshots, header and search results. It
+// returns the plan with the action of every applied change and skip for the
+// others. On an error it stops; the error says how many changes were
+// applied. A screenshot set or placement that was changed before the error
+// keeps its action and is reported incomplete.
 func (s *Service) ApplyPush(ctx context.Context, p *PushPlan) (metadata.Plan, error) {
 	applied, incomplete, err := s.applyPush(ctx, p)
 	done := map[changeKey]bool{}
@@ -361,8 +443,8 @@ func (s *Service) ApplyPush(ctx context.Context, p *PushPlan) (metadata.Plan, er
 	return out, fmt.Errorf("applied %d of %d changes: %w", n, len(out.Changes), err)
 }
 
-// applyPush returns the changes applied, also on error, and the screenshot
-// change that was started but not finished (nil if none).
+// applyPush returns the changes applied, also on error, and the screenshot or
+// placement change that was started but not finished (nil if none).
 func (s *Service) applyPush(ctx context.Context, p *PushPlan) (applied []metadata.Change, incomplete *metadata.Change, err error) {
 	if len(p.texts) > 0 {
 		a, err := s.ApplyTextChanges(ctx, p.app, p.version, p.texts)
@@ -378,7 +460,7 @@ func (s *Service) applyPush(ctx context.Context, p *PushPlan) (applied []metadat
 		}
 		applied = append(applied, a...)
 	}
-	if len(p.shots) == 0 {
+	if len(p.shots) == 0 && len(p.creatives) == 0 {
 		return applied, nil, nil
 	}
 	// Read again: the texts may have created localizations.
@@ -395,6 +477,20 @@ func (s *Service) applyPush(ctx context.Context, p *PushPlan) (applied []metadat
 		if _, err := s.SyncScreenshots(ctx, id, c.Locale, sh.device, sh.paths, false); err != nil {
 			if errors.As(err, new(setChangedError)) {
 				return applied, &c, fmt.Errorf("%s %s %s: set incomplete, run push again: %w", c.Scope, c.Locale, c.Field, err)
+			}
+			return applied, nil, err
+		}
+		applied = append(applied, c)
+	}
+	for _, cs := range p.creatives {
+		c := cs.change
+		id, ok := ids[c.Locale]
+		if !ok {
+			return applied, nil, noLocalization(p.version, c.Locale)
+		}
+		if _, err := s.syncPlacement(ctx, p.lib, id, c.Locale, cs.creative, cs.want, defaultAssetTimeout, false); err != nil {
+			if errors.As(err, new(setChangedError)) {
+				return applied, &c, err
 			}
 			return applied, nil, err
 		}

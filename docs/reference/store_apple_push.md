@@ -12,6 +12,10 @@ Makes the store match the directory (fastlane layout):
   left alone.
 - Screenshots (default <dir>/../screenshots): per locale and device, the ordered MD5 list is
   compared; any difference replaces the whole set. Devices without local files are left alone.
+- Creatives (default <dir>/../creatives, missing means none): <locale>/header.png is the product
+  page header, <locale>/search.png (or .jpg/.jpeg) the search results image. Unless the placement
+  shows an image with that MD5, the file is found in or uploaded to the asset library and the
+  placement replaced (see placements set). A locale without a file is left alone.
 - review_information/ sets the App Review details.
 - What's New (release_notes.txt) is skipped with a warning while the app was never released.
 All texts and images are checked before any API call. First the plan is computed and printed
@@ -23,7 +27,7 @@ push again. The action of each change shows what was done.
 Result: Plan
 
 ```
-store apple push <dir> [--screenshots <dir>] [--version <v>] [--only texts,screenshots,review] [flags]
+store apple push <dir> [--screenshots <dir>] [--creatives <dir>] [--version <v>] [--only texts,screenshots,creatives,review] [flags]
 ```
 
 ### Examples
@@ -36,9 +40,10 @@ store apple push <dir> [--screenshots <dir>] [--version <v>] [--only texts,scree
 ### Options
 
 ```
+      --creatives string     header and search results images directory (default: <dir>/../creatives)
       --dry-run              print what would change, change nothing
   -h, --help                 help for push
-      --only strings         parts to push, comma separated: texts, screenshots, review (default: all)
+      --only strings         parts to push, comma separated: texts, screenshots, creatives, review (default: all)
       --screenshots string   screenshots directory (default: <dir>/../screenshots)
       --version string       app version to change (default: the one editable version)
 ```

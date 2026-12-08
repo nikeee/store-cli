@@ -4,12 +4,12 @@ Check a metadata directory offline
 
 ### Synopsis
 
-Checks the metadata directory and its screenshots (default <dir>/../screenshots) without
-credentials or network and reports every problem at once.
+Checks the metadata directory, its screenshots (default <dir>/../screenshots) and creatives
+(default <dir>/../creatives) without credentials or network and reports every problem at once.
 Errors:
 - everything push rejects: text limits (keywords in bytes), a name under 2 characters,
   demo_required.txt not true or false, screenshot format, alpha channel, size and count,
-  unknown device folders
+  unknown device folders; header and search results format, alpha channel and size, unknown files
 - an empty description.txt, keywords.txt or support_url.txt (required to submit)
 - Apple Watch screenshots of more than one size across the locales
 - with --release-notes: the release notes in that directory
@@ -23,7 +23,7 @@ also with warnings. On GitHub Actions every finding is also an annotation at its
 Result: LintResult
 
 ```
-store apple lint <dir> [--screenshots <dir>] [--only texts,screenshots,review] [--release-notes <dir>] [--strict] [flags]
+store apple lint <dir> [--screenshots <dir>] [--creatives <dir>] [--only texts,screenshots,creatives,review] [--release-notes <dir>] [--strict] [flags]
 ```
 
 ### Examples
@@ -36,8 +36,9 @@ store apple lint <dir> [--screenshots <dir>] [--only texts,screenshots,review] [
 ### Options
 
 ```
+      --creatives string       header and search results images directory (default: <dir>/../creatives)
   -h, --help                   help for lint
-      --only strings           parts to check, comma separated: texts, screenshots, review (default: all)
+      --only strings           parts to check, comma separated: texts, screenshots, creatives, review (default: all)
       --release-notes string   also check this directory with one <locale>.txt per locale
       --screenshots string     screenshots directory (default: <dir>/../screenshots)
       --strict                 exit 1 on warnings too

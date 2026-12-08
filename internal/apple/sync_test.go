@@ -286,3 +286,123 @@ func TestPlanTextsLocaleAtOneLevel(t *testing.T) {
 		t.Errorf("changes = %+v, err = %v", changes, err)
 	}
 }
+
+func TestPushHeaderAndSearch(t *testing.T) {
+	root := t.TempDir()
+	// default creatives directory: <dir>/../creatives
+	loc := filepath.Join(root, "creatives", "de-DE")
+	if err := os.MkdirAll(loc, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	pngfake.Write(t, filepath.Join(loc, "header.png"), 5244, 2950, 1)
+	pngfake.Write(t, filepath.Join(loc, "search.png"), 5244, 2950, 1)
+	ls := newLibraryServer(t)
+	ls.uploadedSpec = "spec-universal"
+	ls.Handle("GET", "/v1/apps/{id}/appStoreVersions", ascfake.JSON(http.StatusOK, "app_appStoreVersions.json"))
+	o := PushOptions{Dir: filepath.Join(root, "metadata"), Platform: "ios", Only: []string{"creatives"}}
+	if err := os.MkdirAll(o.Dir, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	svc := newService(t, ls.Server)
+
+	// not part of the screenshots
+	shotsOnly := o
+	shotsOnly.Only, shotsOnly.DryRun = []string{"screenshots"}, true
+	if plan, err := svc.Push(t.Context(), listingApp, shotsOnly); err != nil || len(plan.Changes) != 0 {
+		t.Fatalf("screenshots only: %v %v", changeLines(plan.Changes), err)
+	}
+
+	dry := o
+	dry.DryRun = true
+	plan, err := svc.Push(t.Context(), listingApp, dry)
+	if err != nil {
+		t.Fatal(err)
+	}
+	want := []string{"create placements de-DE header", "create placements de-DE search"}
+	if got := changeLines(plan.Changes); !slices.Equal(got, want) {
+		t.Errorf("plan = %v, want %v", got, want)
+	}
+	if m := mutations(ls.Server); len(m) != 0 {
+		t.Errorf("dry run mutated: %v", m)
+	}
+
+	if _, err := svc.Push(t.Context(), listingApp, o); err != nil {
+		t.Fatal(err)
+	}
+	// one upload serves both placements
+	wantReq := []string{
+		"POST /v1/appAssetLibraryImages", "PATCH /v1/appAssetLibraryImages/img-new-1",
+		"POST /v1/appAssetLibraryPlacements", "POST /v1/appAssetLibraryPlacements",
+	}
+	if got := mutations(ls.Server); !slices.Equal(got, wantReq) {
+		t.Errorf("mutations = %v, want %v", got, wantReq)
+	}
+	if len(ls.placements) != 2 || ls.placements[0].group != "grp-header" || ls.placements[1].group != "grp-search" {
+		t.Errorf("placements = %+v", ls.placements)
+	}
+
+	plan, err = svc.Push(t.Context(), listingApp, o)
+	if err != nil || len(plan.Changes) != 0 {
+		t.Fatalf("second push: %v %v", changeLines(plan.Changes), err)
+	}
+}
+
+func TestReadPushDirChecksCreatives(t *testing.T) {
+	root := t.TempDir()
+	loc := filepath.Join(root, "art", "en-US")
+	if err := os.MkdirAll(filepath.Join(root, "metadata"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.MkdirAll(loc, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	bad := filepath.Join(loc, "header.png")
+	pngfake.Write(t, bad, 3840, 2560, 1)
+	_, err := ReadPushDir(PushOptions{Dir: filepath.Join(root, "metadata"), CreativesDir: filepath.Join(root, "art"), Platform: "ios"})
+	if err == nil || !strings.Contains(err.Error(), bad+": 3840x2560 is not a header size") {
+		t.Fatalf("err = %v", err)
+	}
+}
+
+// A header for a locale the texts of the same push create is placed on the
+// new localization.
+func TestPushCreativesOfNewLocale(t *testing.T) {
+	root := t.TempDir()
+	filetree.Write(t, root, map[string]string{"metadata/fr-FR/name.txt": "Mon App", "metadata/fr-FR/description.txt": "Une app."})
+	loc := filepath.Join(root, "creatives", "fr-FR")
+	if err := os.MkdirAll(loc, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	pngfake.Write(t, filepath.Join(loc, "header.png"), 3840, 1646, 1)
+	ls := newLibraryServer(t)
+	var created atomic.Bool
+	ls.Handle("GET", "/v1/apps/{id}/appStoreVersions", ascfake.JSON(http.StatusOK, "app_appStoreVersions.json"))
+	ls.Handle("GET", "/v1/apps/{id}/appInfos", ascfake.JSON(http.StatusOK, "app_appInfos.json"))
+	ls.Handle("GET", "/v1/appInfos/{id}/appInfoLocalizations", ascfake.JSON(http.StatusOK, "appInfo_localizations_en_only.json"))
+	ls.Handle("POST", "/v1/appInfoLocalizations", ascfake.JSON(http.StatusCreated, "appInfoLocalization_created.json"))
+	ls.Handle("GET", "/v1/appStoreVersions/{id}/appStoreVersionLocalizations", func(w http.ResponseWriter, r *http.Request) {
+		if !created.Load() {
+			ascfake.JSON(http.StatusOK, "version_localizations_en_only.json")(w, r)
+			return
+		}
+		writeJSON(w, http.StatusOK, map[string]any{"data": []any{
+			map[string]any{"type": "appStoreVersionLocalizations", "id": "vl-en", "attributes": map[string]any{"locale": "en-US"}},
+			map[string]any{"type": "appStoreVersionLocalizations", "id": "vl-new", "attributes": map[string]any{"locale": "fr-FR"}},
+		}, "links": map[string]any{"self": "x"}})
+	})
+	ls.Handle("POST", "/v1/appStoreVersionLocalizations", func(w http.ResponseWriter, r *http.Request) {
+		created.Store(true)
+		ascfake.JSON(http.StatusCreated, "versionLocalization_created.json")(w, r)
+	})
+	plan, err := newService(t, ls.Server).Push(t.Context(), listingApp, PushOptions{Dir: filepath.Join(root, "metadata"), Platform: "ios"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	want := []string{"create app-info fr-FR name", "create version fr-FR description", "create placements fr-FR header"}
+	if got := changeLines(plan.Changes); !slices.Equal(got, want) {
+		t.Errorf("plan = %v, want %v", got, want)
+	}
+	if got := ls.groups("vl-new", "PRODUCT_PAGE_HEADER_ASSET"); strings.Join(got, ",") != "grp-header=img-new-1" {
+		t.Errorf("placements = %v", got)
+	}
+}

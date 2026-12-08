@@ -18,6 +18,10 @@ func addScreenshotsDirFlag(cmd *cobra.Command) {
 	cmd.Flags().String("screenshots", "", "screenshots directory (default: <dir>/../screenshots)")
 }
 
+func addCreativesDirFlag(cmd *cobra.Command) {
+	cmd.Flags().String("creatives", "", "header and search results images directory (default: <dir>/../creatives)")
+}
+
 func newAppleInitCmd() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "init <dir> --locale <l> [--locale <l>]... [--screenshots <dir>]",
@@ -98,7 +102,7 @@ func scaffoldedField(path string) (metadata.Field, bool) {
 
 func newApplePushCmd() *cobra.Command {
 	cmd := &cobra.Command{
-		Use:   "push <dir> [--screenshots <dir>] [--version <v>] [--only texts,screenshots,review]",
+		Use:   "push <dir> [--screenshots <dir>] [--creatives <dir>] [--version <v>] [--only texts,screenshots,creatives,review]",
 		Short: "Make App Store Connect match a metadata directory",
 		Long: "Makes the store match the directory (fastlane layout):\n" +
 			"- Target version: --version, else the one editable version of --platform. None: exit 1.\n" +
@@ -108,6 +112,10 @@ func newApplePushCmd() *cobra.Command {
 			"  left alone.\n" +
 			"- Screenshots (default <dir>/../screenshots): per locale and device, the ordered MD5 list is\n" +
 			"  compared; any difference replaces the whole set. Devices without local files are left alone.\n" +
+			"- Creatives (default <dir>/../creatives, missing means none): <locale>/header.png is the product\n" +
+			"  page header, <locale>/search.png (or .jpg/.jpeg) the search results image. Unless the placement\n" +
+			"  shows an image with that MD5, the file is found in or uploaded to the asset library and the\n" +
+			"  placement replaced (see placements set). A locale without a file is left alone.\n" +
 			"- review_information/ sets the App Review details.\n" +
 			"- What's New (release_notes.txt) is skipped with a warning while the app was never released.\n" +
 			"All texts and images are checked before any API call. First the plan is computed and printed\n" +
@@ -121,8 +129,9 @@ func newApplePushCmd() *cobra.Command {
 		Args: cobra.ExactArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {
 			shots, _ := cmd.Flags().GetString("screenshots")
+			creatives, _ := cmd.Flags().GetString("creatives")
 			only, _ := cmd.Flags().GetStringSlice("only")
-			o := apple.PushOptions{Dir: args[0], ScreenshotsDir: shots, Version: versionFlag(cmd), Platform: platformFlag(cmd), Only: only, DryRun: dryRun(cmd)}
+			o := apple.PushOptions{Dir: args[0], ScreenshotsDir: shots, CreativesDir: creatives, Version: versionFlag(cmd), Platform: platformFlag(cmd), Only: only, DryRun: dryRun(cmd)}
 			in, err := apple.ReadPushDir(o)
 			if err != nil {
 				return err
@@ -155,6 +164,7 @@ func newApplePushCmd() *cobra.Command {
 		},
 	}
 	addScreenshotsDirFlag(cmd)
+	addCreativesDirFlag(cmd)
 	cmd.Flags().String("version", "", "app version to change (default: the one editable version)")
 	cmd.Flags().StringSlice("only", nil, "parts to push, comma separated: "+strings.Join(apple.PushParts, ", ")+" (default: all)")
 	addDryRun(cmd)

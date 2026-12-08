@@ -51,3 +51,10 @@ func TestResultTypesAreUnique(t *testing.T) {
 		seen[r.Name] = true
 	}
 }
+
+// Unexported fields are not part of the JSON, so they have no row.
+func TestResultsPageHasNoUnnamedField(t *testing.T) {
+	if page := resultsPage(); strings.Contains(page, "| `` |") {
+		t.Error("results.md documents a field without a JSON name")
+	}
+}

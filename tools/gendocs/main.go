@@ -166,6 +166,7 @@ func tables() string {
 		fieldTable("App Review information fields", "Files live in `<dir>/review_information/`; flags belong to `store apple review-info set`. The demo password is masked in output.", metadata.AppleReviewFields),
 		fieldTable("Google Play listing fields", "Per locale. Files live in `<dir>/android/<locale>/`; flags belong to `store google listing set`.", metadata.GoogleFields),
 		deviceTable(),
+		creativeTable(),
 		imageTypeTable(),
 		localeTable(),
 	} {
@@ -232,6 +233,23 @@ func deviceTable() table {
 			sizes[i] = fmt.Sprintf("%dx%d", s[0], s[1])
 		}
 		t.rows = append(t.rows, []string{code(d.Alias), code(d.DisplayType), code(d.PreviewType), d.Platform, strings.Join(sizes, ", ")})
+	}
+	return t
+}
+
+func creativeTable() table {
+	t := table{
+		title: "App Store header and search results",
+		intro: "Placement names of `store apple placements`, and the file stems in `<creatives>/<locale>/` for push. " +
+			"No alpha channel; the 5244x2950 PNG (universal) fits both.",
+		head: []string{"Placement", "File", "Placement type", "Format", "Sizes"},
+	}
+	for _, c := range media.Creatives {
+		format, file := "PNG or JPEG", c.Name+".png, "+c.Name+".jpg, "+c.Name+".jpeg"
+		if c.PNGOnly {
+			format, file = "PNG", c.Name+".png"
+		}
+		t.rows = append(t.rows, []string{code(c.Name), file, code(c.PlacementType), format, c.Sizes})
 	}
 	return t
 }

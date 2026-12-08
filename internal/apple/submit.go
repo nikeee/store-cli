@@ -29,7 +29,7 @@ const (
 
 // SubmitOptions are the inputs of Submit. Version is a version string or
 // "latest" (the version of the build). Build is a build number or
-// "latest". MetadataDir, ScreenshotsDir and Notes (locale -> What's New, see
+// "latest". MetadataDir, ScreenshotsDir, CreativesDir and Notes (locale -> What's New, see
 // metadata.ReadReleaseNotesDir) are optional. ReleaseType is an App Store
 // Connect release type (see ParseReleaseType), empty to leave it as it is.
 type SubmitOptions struct {
@@ -38,6 +38,7 @@ type SubmitOptions struct {
 	Build          string
 	MetadataDir    string
 	ScreenshotsDir string
+	CreativesDir   string
 	Notes          map[string]string
 	ReleaseType    string
 	ReleaseDate    *time.Time
@@ -270,7 +271,7 @@ func (s *Service) maskedPlan(changes []metadata.Change) metadata.Plan {
 }
 
 func pushOptions(o SubmitOptions) PushOptions {
-	return PushOptions{Dir: o.MetadataDir, ScreenshotsDir: o.ScreenshotsDir, Version: o.Version, Platform: o.Platform, DryRun: o.DryRun}
+	return PushOptions{Dir: o.MetadataDir, ScreenshotsDir: o.ScreenshotsDir, CreativesDir: o.CreativesDir, Version: o.Version, Platform: o.Platform, DryRun: o.DryRun}
 }
 
 func (s *Service) createOptions(o SubmitOptions) CreateVersionOptions {

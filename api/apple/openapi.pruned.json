@@ -13,6 +13,732 @@
     }
   ],
   "paths": {
+    "/v1/appAssetLibraryImages": {
+      "post": {
+        "tags": [
+          "AppAssetLibraryImages"
+        ],
+        "operationId": "appAssetLibraryImages_createInstance",
+        "requestBody": {
+          "description": "AppAssetLibraryImage representation",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AppAssetLibraryImageCreateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "400": {
+            "description": "Parameter error(s)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized error(s)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable request entity error(s)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Single AppAssetLibraryImage",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppAssetLibraryImageResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Request entity error(s)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/appAssetLibraryImages/{id}": {
+      "get": {
+        "tags": [
+          "AppAssetLibraryImages"
+        ],
+        "operationId": "appAssetLibraryImages_getInstance",
+        "parameters": [
+          {
+            "name": "fields[appAssetLibraryImages]",
+            "in": "query",
+            "description": "the fields to include for returned resources of type appAssetLibraryImages",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "category",
+                  "createdDate",
+                  "lastModifiedDate",
+                  "fileName",
+                  "fileSize",
+                  "imageAsset",
+                  "referenceName",
+                  "specId",
+                  "state",
+                  "stateDetails",
+                  "uploadOperations",
+                  "placements"
+                ]
+              }
+            },
+            "style": "form",
+            "explode": false,
+            "required": false
+          },
+          {
+            "name": "fields[appAssetLibraryPlacements]",
+            "in": "query",
+            "description": "the fields to include for returned resources of type appAssetLibraryPlacements",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "mediaType",
+                  "placementType",
+                  "placementGroup",
+                  "createdDate",
+                  "lastModifiedDate",
+                  "state",
+                  "stateDetails",
+                  "image",
+                  "video",
+                  "appEventLocalization",
+                  "appStoreVersionLocalization",
+                  "appCustomProductPageLocalization",
+                  "appStoreVersionExperimentTreatmentLocalization"
+                ]
+              }
+            },
+            "style": "form",
+            "explode": false,
+            "required": false
+          },
+          {
+            "name": "include",
+            "in": "query",
+            "description": "comma-separated list of relationships to include",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "placements"
+                ]
+              }
+            },
+            "style": "form",
+            "explode": false,
+            "required": false
+          },
+          {
+            "name": "limit[placements]",
+            "in": "query",
+            "description": "maximum number of related placements returned (when they are included)",
+            "schema": {
+              "type": "integer",
+              "maximum": 50
+            },
+            "style": "form",
+            "required": false
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Parameter error(s)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized error(s)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Single AppAssetLibraryImage",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppAssetLibraryImageResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "AppAssetLibraryImages"
+        ],
+        "operationId": "appAssetLibraryImages_updateInstance",
+        "requestBody": {
+          "description": "AppAssetLibraryImage representation",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AppAssetLibraryImageUpdateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "400": {
+            "description": "Parameter error(s)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized error(s)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable request entity error(s)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Single AppAssetLibraryImage",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppAssetLibraryImageResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Request entity error(s)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "AppAssetLibraryImages"
+        ],
+        "operationId": "appAssetLibraryImages_deleteInstance",
+        "responses": {
+          "400": {
+            "description": "Parameter error(s)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized error(s)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "Success (no content)"
+          },
+          "429": {
+            "description": "Rate limit exceeded error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "description": "the id of the requested resource",
+          "schema": {
+            "type": "string"
+          },
+          "style": "simple",
+          "required": true
+        }
+      ]
+    },
+    "/v1/appAssetLibraryPlacements": {
+      "post": {
+        "tags": [
+          "AppAssetLibraryPlacements"
+        ],
+        "operationId": "appAssetLibraryPlacements_createInstance",
+        "requestBody": {
+          "description": "AppAssetLibraryPlacement representation",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AppAssetLibraryPlacementCreateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "400": {
+            "description": "Parameter error(s)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized error(s)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable request entity error(s)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Single AppAssetLibraryPlacement",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppAssetLibraryPlacementResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Request entity error(s)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/appAssetLibraryPlacements/{id}": {
+      "delete": {
+        "tags": [
+          "AppAssetLibraryPlacements"
+        ],
+        "operationId": "appAssetLibraryPlacements_deleteInstance",
+        "responses": {
+          "400": {
+            "description": "Parameter error(s)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized error(s)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "Success (no content)"
+          },
+          "429": {
+            "description": "Rate limit exceeded error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "description": "the id of the requested resource",
+          "schema": {
+            "type": "string"
+          },
+          "style": "simple",
+          "required": true
+        }
+      ]
+    },
+    "/v1/appAssetLibraryRefData": {
+      "get": {
+        "tags": [
+          "AppAssetLibraryRefData"
+        ],
+        "operationId": "appAssetLibraryRefData_getCollection",
+        "parameters": [
+          {
+            "name": "filter[placementTypes]",
+            "in": "query",
+            "description": "filter by attribute 'placementTypes'",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "style": "form",
+            "explode": false,
+            "required": false
+          },
+          {
+            "name": "filter[placementProfileGroups]",
+            "in": "query",
+            "description": "filter by attribute 'placementProfileGroups'",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "style": "form",
+            "explode": false,
+            "required": false
+          },
+          {
+            "name": "filter[features]",
+            "in": "query",
+            "description": "filter by attribute 'features'",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "style": "form",
+            "explode": false,
+            "required": false
+          },
+          {
+            "name": "filter[specs]",
+            "in": "query",
+            "description": "filter by specs",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "style": "form",
+            "explode": false,
+            "required": false
+          },
+          {
+            "name": "fields[appAssetLibraryRefData]",
+            "in": "query",
+            "description": "the fields to include for returned resources of type appAssetLibraryRefData",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "features",
+                  "placementProfileGroups",
+                  "imageSpecs",
+                  "videoSpecs",
+                  "placementTypes",
+                  "displayClasses"
+                ]
+              }
+            },
+            "style": "form",
+            "explode": false,
+            "required": false
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Parameter error(s)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized error(s)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "List of AppAssetLibraryRefData",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppAssetLibraryRefDataResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/appInfoLocalizations": {
       "post": {
         "tags": [
@@ -9955,6 +10681,285 @@
         }
       ]
     },
+    "/v1/appAssetLibraries/{id}/images": {
+      "get": {
+        "tags": [
+          "AppAssetLibraries"
+        ],
+        "operationId": "appAssetLibraries_images_getToManyRelated",
+        "parameters": [
+          {
+            "name": "filter[category]",
+            "in": "query",
+            "description": "filter by attribute 'category'",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "CREATIVE_ASSETS",
+                  "APP_SCREENSHOTS_AND_PREVIEWS"
+                ]
+              }
+            },
+            "style": "form",
+            "explode": false
+          },
+          {
+            "name": "filter[state]",
+            "in": "query",
+            "description": "filter by attribute 'state'",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "AWAITING_UPLOAD",
+                  "UPLOAD_COMPLETE",
+                  "FAILED",
+                  "COMPLETE",
+                  "PREPARE_FOR_SUBMISSION",
+                  "READY_FOR_REVIEW",
+                  "WAITING_FOR_REVIEW",
+                  "IN_REVIEW",
+                  "ACCEPTED",
+                  "APPROVED",
+                  "REJECTED",
+                  "ARCHIVED"
+                ]
+              }
+            },
+            "style": "form",
+            "explode": false
+          },
+          {
+            "name": "filter[referenceName]",
+            "in": "query",
+            "description": "filter by attribute 'referenceName'",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "style": "form",
+            "explode": false
+          },
+          {
+            "name": "filter[specId]",
+            "in": "query",
+            "description": "filter by attribute 'specId'",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "style": "form",
+            "explode": false
+          },
+          {
+            "name": "filter[id]",
+            "in": "query",
+            "description": "filter by id(s)",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "style": "form",
+            "explode": false
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "description": "comma-separated list of sort expressions; resources will be sorted as specified",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "createdDate",
+                  "-createdDate",
+                  "lastModifiedDate",
+                  "-lastModifiedDate",
+                  "referenceName",
+                  "-referenceName"
+                ]
+              }
+            },
+            "style": "form",
+            "explode": false
+          },
+          {
+            "name": "fields[appAssetLibraryImages]",
+            "in": "query",
+            "description": "the fields to include for returned resources of type appAssetLibraryImages",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "category",
+                  "createdDate",
+                  "lastModifiedDate",
+                  "fileName",
+                  "fileSize",
+                  "imageAsset",
+                  "referenceName",
+                  "specId",
+                  "state",
+                  "stateDetails",
+                  "uploadOperations",
+                  "placements"
+                ]
+              }
+            },
+            "style": "form",
+            "explode": false
+          },
+          {
+            "name": "fields[appAssetLibraryPlacements]",
+            "in": "query",
+            "description": "the fields to include for returned resources of type appAssetLibraryPlacements",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "mediaType",
+                  "placementType",
+                  "placementGroup",
+                  "createdDate",
+                  "lastModifiedDate",
+                  "state",
+                  "stateDetails",
+                  "image",
+                  "video",
+                  "appEventLocalization",
+                  "appStoreVersionLocalization",
+                  "appCustomProductPageLocalization",
+                  "appStoreVersionExperimentTreatmentLocalization"
+                ]
+              }
+            },
+            "style": "form",
+            "explode": false
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "maximum resources per page",
+            "schema": {
+              "type": "integer",
+              "maximum": 200
+            },
+            "style": "form"
+          },
+          {
+            "name": "include",
+            "in": "query",
+            "description": "comma-separated list of relationships to include",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "placements"
+                ]
+              }
+            },
+            "style": "form",
+            "explode": false
+          },
+          {
+            "name": "limit[placements]",
+            "in": "query",
+            "description": "maximum number of related placements returned (when they are included)",
+            "schema": {
+              "type": "integer",
+              "maximum": 50
+            },
+            "style": "form"
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Parameter error(s)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized error(s)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "List of AppAssetLibraryImages",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppAssetLibraryImagesResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "description": "the id of the requested resource",
+          "schema": {
+            "type": "string"
+          },
+          "style": "simple",
+          "required": true
+        }
+      ]
+    },
     "/v1/appInfos/{id}/appInfoLocalizations": {
       "get": {
         "tags": [
@@ -11283,6 +12288,456 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/AppScreenshotSetsResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "description": "the id of the requested resource",
+          "schema": {
+            "type": "string"
+          },
+          "style": "simple",
+          "required": true
+        }
+      ]
+    },
+    "/v1/appStoreVersionLocalizations/{id}/placements": {
+      "get": {
+        "tags": [
+          "AppStoreVersionLocalizations"
+        ],
+        "operationId": "appStoreVersionLocalizations_placements_getToManyRelated",
+        "parameters": [
+          {
+            "name": "filter[placementType]",
+            "in": "query",
+            "description": "filter by attribute 'placementType'",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "APP_SCREENSHOT",
+                  "IMESSAGE_APP_SCREENSHOT",
+                  "APP_PREVIEW",
+                  "PRODUCT_PAGE_HEADER_ASSET",
+                  "APP_STORE_SEARCH_RESULTS_ASSET",
+                  "SEARCH_RESULTS_ADS_ASSET",
+                  "TODAY_TAB_ADS_ASSET",
+                  "EVENT_CARD_ASSET",
+                  "EVENT_DETAILS_PAGE_ASSET",
+                  "RETENTION_MESSAGE_ASSET"
+                ]
+              }
+            },
+            "style": "form",
+            "explode": false
+          },
+          {
+            "name": "filter[placementGroup]",
+            "in": "query",
+            "description": "filter by attribute 'placementGroup'",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "style": "form",
+            "explode": false
+          },
+          {
+            "name": "filter[state]",
+            "in": "query",
+            "description": "filter by attribute 'state'",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "ASSET_PROCESSING",
+                  "FAILED",
+                  "PARENT_PREPARE_FOR_SUBMISSION",
+                  "PARENT_READY_FOR_REVIEW",
+                  "PARENT_WAITING_FOR_REVIEW",
+                  "PARENT_IN_REVIEW",
+                  "PARENT_APPROVED"
+                ]
+              }
+            },
+            "style": "form",
+            "explode": false
+          },
+          {
+            "name": "filter[image]",
+            "in": "query",
+            "description": "filter by id(s) of related 'image'",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "style": "form",
+            "explode": false
+          },
+          {
+            "name": "filter[video]",
+            "in": "query",
+            "description": "filter by id(s) of related 'video'",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "style": "form",
+            "explode": false
+          },
+          {
+            "name": "filter[appEventLocalization]",
+            "in": "query",
+            "description": "filter by id(s) of related 'appEventLocalization'",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "style": "form",
+            "explode": false
+          },
+          {
+            "name": "filter[appCustomProductPageLocalization]",
+            "in": "query",
+            "description": "filter by id(s) of related 'appCustomProductPageLocalization'",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "style": "form",
+            "explode": false
+          },
+          {
+            "name": "filter[appStoreVersionExperimentTreatmentLocalization]",
+            "in": "query",
+            "description": "filter by id(s) of related 'appStoreVersionExperimentTreatmentLocalization'",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "style": "form",
+            "explode": false
+          },
+          {
+            "name": "filter[id]",
+            "in": "query",
+            "description": "filter by id(s)",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "style": "form",
+            "explode": false
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "description": "comma-separated list of sort expressions; resources will be sorted as specified",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "createdDate",
+                  "-createdDate",
+                  "lastModifiedDate",
+                  "-lastModifiedDate",
+                  "placementGroupPosition",
+                  "-placementGroupPosition"
+                ]
+              }
+            },
+            "style": "form",
+            "explode": false
+          },
+          {
+            "name": "fields[appAssetLibraryPlacements]",
+            "in": "query",
+            "description": "the fields to include for returned resources of type appAssetLibraryPlacements",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "mediaType",
+                  "placementType",
+                  "placementGroup",
+                  "createdDate",
+                  "lastModifiedDate",
+                  "state",
+                  "stateDetails",
+                  "image",
+                  "video",
+                  "appEventLocalization",
+                  "appStoreVersionLocalization",
+                  "appCustomProductPageLocalization",
+                  "appStoreVersionExperimentTreatmentLocalization"
+                ]
+              }
+            },
+            "style": "form",
+            "explode": false
+          },
+          {
+            "name": "fields[appAssetLibraryImages]",
+            "in": "query",
+            "description": "the fields to include for returned resources of type appAssetLibraryImages",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "category",
+                  "createdDate",
+                  "lastModifiedDate",
+                  "fileName",
+                  "fileSize",
+                  "imageAsset",
+                  "referenceName",
+                  "specId",
+                  "state",
+                  "stateDetails",
+                  "uploadOperations",
+                  "placements"
+                ]
+              }
+            },
+            "style": "form",
+            "explode": false
+          },
+          {
+            "name": "fields[appAssetLibraryVideos]",
+            "in": "query",
+            "description": "the fields to include for returned resources of type appAssetLibraryVideos",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "category",
+                  "createdDate",
+                  "lastModifiedDate",
+                  "fileName",
+                  "fileSize",
+                  "previewFrameImage",
+                  "previewFrameTimeCode",
+                  "referenceName",
+                  "specId",
+                  "state",
+                  "stateDetails",
+                  "uploadOperations",
+                  "videoAsset",
+                  "placements"
+                ]
+              }
+            },
+            "style": "form",
+            "explode": false
+          },
+          {
+            "name": "fields[appEventLocalizations]",
+            "in": "query",
+            "description": "the fields to include for returned resources of type appEventLocalizations",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "locale",
+                  "name",
+                  "shortDescription",
+                  "longDescription",
+                  "appEvent",
+                  "appEventScreenshots",
+                  "appEventVideoClips",
+                  "placements"
+                ]
+              }
+            },
+            "style": "form",
+            "explode": false
+          },
+          {
+            "name": "fields[appStoreVersionLocalizations]",
+            "in": "query",
+            "description": "the fields to include for returned resources of type appStoreVersionLocalizations",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "description",
+                  "locale",
+                  "keywords",
+                  "marketingUrl",
+                  "promotionalText",
+                  "supportUrl",
+                  "whatsNew",
+                  "appStoreVersion",
+                  "appScreenshotSets",
+                  "appPreviewSets",
+                  "searchKeywords",
+                  "placements"
+                ]
+              }
+            },
+            "style": "form",
+            "explode": false
+          },
+          {
+            "name": "fields[appCustomProductPageLocalizations]",
+            "in": "query",
+            "description": "the fields to include for returned resources of type appCustomProductPageLocalizations",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "locale",
+                  "promotionalText",
+                  "appCustomProductPageVersion",
+                  "appScreenshotSets",
+                  "appPreviewSets",
+                  "searchKeywords",
+                  "placements"
+                ]
+              }
+            },
+            "style": "form",
+            "explode": false
+          },
+          {
+            "name": "fields[appStoreVersionExperimentTreatmentLocalizations]",
+            "in": "query",
+            "description": "the fields to include for returned resources of type appStoreVersionExperimentTreatmentLocalizations",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "locale",
+                  "appStoreVersionExperimentTreatment",
+                  "appScreenshotSets",
+                  "appPreviewSets",
+                  "placements"
+                ]
+              }
+            },
+            "style": "form",
+            "explode": false
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "maximum resources per page",
+            "schema": {
+              "type": "integer",
+              "maximum": 200
+            },
+            "style": "form"
+          },
+          {
+            "name": "include",
+            "in": "query",
+            "description": "comma-separated list of relationships to include",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "image",
+                  "video",
+                  "appEventLocalization",
+                  "appStoreVersionLocalization",
+                  "appCustomProductPageLocalization",
+                  "appStoreVersionExperimentTreatmentLocalization"
+                ]
+              }
+            },
+            "style": "form",
+            "explode": false
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Parameter error(s)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized error(s)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "List of AppAssetLibraryPlacements",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppAssetLibraryPlacementsResponse"
                 }
               }
             }
@@ -12955,6 +14410,107 @@
         }
       ]
     },
+    "/v1/apps/{id}/assetLibrary": {
+      "get": {
+        "tags": [
+          "Apps"
+        ],
+        "operationId": "apps_assetLibrary_getToOneRelated",
+        "parameters": [
+          {
+            "name": "fields[appAssetLibraries]",
+            "in": "query",
+            "description": "the fields to include for returned resources of type appAssetLibraries",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "images",
+                  "videos"
+                ]
+              }
+            },
+            "style": "form",
+            "explode": false
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Parameter error(s)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized error(s)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Single AppAssetLibrary",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppAssetLibraryResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "description": "the id of the requested resource",
+          "schema": {
+            "type": "string"
+          },
+          "style": "simple",
+          "required": true
+        }
+      ]
+    },
     "/v1/apps/{id}/betaGroups": {
       "get": {
         "tags": [
@@ -14337,6 +15893,65 @@
           "type"
         ]
       },
+      "AppAssetLibrary": {
+        "type": "object",
+        "title": "AppAssetLibrary",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "appAssetLibraries"
+            ]
+          },
+          "id": {
+            "type": "string"
+          },
+          "relationships": {
+            "type": "object",
+            "properties": {
+              "images": {
+                "type": "object",
+                "properties": {
+                  "links": {
+                    "$ref": "#/components/schemas/RelationshipLinks"
+                  }
+                }
+              },
+              "videos": {
+                "type": "object",
+                "properties": {
+                  "links": {
+                    "$ref": "#/components/schemas/RelationshipLinks"
+                  }
+                }
+              }
+            }
+          },
+          "links": {
+            "$ref": "#/components/schemas/ResourceLinks"
+          }
+        },
+        "required": [
+          "id",
+          "type"
+        ]
+      },
+      "AppAssetLibraryResponse": {
+        "type": "object",
+        "title": "AppAssetLibraryResponse",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/AppAssetLibrary"
+          },
+          "links": {
+            "$ref": "#/components/schemas/DocumentLinks"
+          }
+        },
+        "required": [
+          "data",
+          "links"
+        ]
+      },
       "AppAssetLibraryImage": {
         "type": "object",
         "title": "AppAssetLibraryImage",
@@ -14634,6 +16249,211 @@
           }
         ]
       },
+      "AppAssetLibraryImagesResponse": {
+        "type": "object",
+        "title": "AppAssetLibraryImagesResponse",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AppAssetLibraryImage"
+            }
+          },
+          "included": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AppAssetLibraryPlacement"
+            }
+          },
+          "links": {
+            "$ref": "#/components/schemas/PagedDocumentLinks"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/PagingInformation"
+          }
+        },
+        "required": [
+          "data",
+          "links"
+        ]
+      },
+      "AppAssetLibraryImageResponse": {
+        "type": "object",
+        "title": "AppAssetLibraryImageResponse",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/AppAssetLibraryImage"
+          },
+          "included": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AppAssetLibraryPlacement"
+            }
+          },
+          "links": {
+            "$ref": "#/components/schemas/DocumentLinks"
+          }
+        },
+        "required": [
+          "data",
+          "links"
+        ]
+      },
+      "AppAssetLibraryImageCreateRequest": {
+        "type": "object",
+        "title": "AppAssetLibraryImageCreateRequest",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "appAssetLibraryImages"
+                ]
+              },
+              "attributes": {
+                "type": "object",
+                "properties": {
+                  "category": {
+                    "$ref": "#/components/schemas/AppAssetLibraryAssetCategory"
+                  },
+                  "fileName": {
+                    "type": "string"
+                  },
+                  "fileSize": {
+                    "type": "integer",
+                    "format": "int64",
+                    "maximum": 9007199254740991,
+                    "minimum": 1
+                  },
+                  "referenceName": {
+                    "type": "string",
+                    "nullable": true
+                  }
+                },
+                "required": [
+                  "fileName",
+                  "fileSize",
+                  "category"
+                ]
+              },
+              "relationships": {
+                "type": "object",
+                "properties": {
+                  "assetLibrary": {
+                    "type": "object",
+                    "properties": {
+                      "data": {
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "enum": [
+                              "appAssetLibraries"
+                            ]
+                          },
+                          "id": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "type"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "data"
+                    ]
+                  },
+                  "placements": {
+                    "type": "object",
+                    "properties": {
+                      "data": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "type": "string",
+                              "enum": [
+                                "appAssetLibraryPlacements"
+                              ]
+                            },
+                            "id": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "type"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                },
+                "required": [
+                  "assetLibrary"
+                ]
+              }
+            },
+            "required": [
+              "relationships",
+              "attributes",
+              "type"
+            ]
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "AppAssetLibraryImageUpdateRequest": {
+        "type": "object",
+        "title": "AppAssetLibraryImageUpdateRequest",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "appAssetLibraryImages"
+                ]
+              },
+              "id": {
+                "type": "string"
+              },
+              "attributes": {
+                "type": "object",
+                "properties": {
+                  "archived": {
+                    "type": "boolean",
+                    "nullable": true
+                  },
+                  "referenceName": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "uploaded": {
+                    "type": "boolean",
+                    "nullable": true
+                  }
+                }
+              }
+            },
+            "required": [
+              "id",
+              "type"
+            ]
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
       "AppAssetLibraryPlacement": {
         "type": "object",
         "title": "AppAssetLibraryPlacement",
@@ -14872,6 +16692,787 @@
               }
             }
           }
+        ]
+      },
+      "AppAssetLibraryPlacementsResponse": {
+        "type": "object",
+        "title": "AppAssetLibraryPlacementsResponse",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AppAssetLibraryPlacement"
+            }
+          },
+          "included": {
+            "type": "array",
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/AppAssetLibraryImage"
+                },
+                {
+                  "$ref": "#/components/schemas/AppAssetLibraryVideo"
+                },
+                {
+                  "$ref": "#/components/schemas/AppCustomProductPageLocalization"
+                },
+                {
+                  "$ref": "#/components/schemas/AppEventLocalization"
+                },
+                {
+                  "$ref": "#/components/schemas/AppStoreVersionExperimentTreatmentLocalization"
+                },
+                {
+                  "$ref": "#/components/schemas/AppStoreVersionLocalization"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "type",
+                "mapping": {
+                  "appStoreVersionLocalizations": "#/components/schemas/AppStoreVersionLocalization",
+                  "appAssetLibraryImages": "#/components/schemas/AppAssetLibraryImage",
+                  "appCustomProductPageLocalizations": "#/components/schemas/AppCustomProductPageLocalization",
+                  "appStoreVersionExperimentTreatmentLocalizations": "#/components/schemas/AppStoreVersionExperimentTreatmentLocalization",
+                  "appAssetLibraryVideos": "#/components/schemas/AppAssetLibraryVideo",
+                  "appEventLocalizations": "#/components/schemas/AppEventLocalization"
+                }
+              }
+            }
+          },
+          "links": {
+            "$ref": "#/components/schemas/PagedDocumentLinks"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/PagingInformation"
+          }
+        },
+        "required": [
+          "data",
+          "links"
+        ]
+      },
+      "AppAssetLibraryPlacementResponse": {
+        "type": "object",
+        "title": "AppAssetLibraryPlacementResponse",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/AppAssetLibraryPlacement"
+          },
+          "included": {
+            "type": "array",
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/AppAssetLibraryImage"
+                },
+                {
+                  "$ref": "#/components/schemas/AppAssetLibraryVideo"
+                },
+                {
+                  "$ref": "#/components/schemas/AppCustomProductPageLocalization"
+                },
+                {
+                  "$ref": "#/components/schemas/AppEventLocalization"
+                },
+                {
+                  "$ref": "#/components/schemas/AppStoreVersionExperimentTreatmentLocalization"
+                },
+                {
+                  "$ref": "#/components/schemas/AppStoreVersionLocalization"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "type",
+                "mapping": {
+                  "appStoreVersionLocalizations": "#/components/schemas/AppStoreVersionLocalization",
+                  "appAssetLibraryImages": "#/components/schemas/AppAssetLibraryImage",
+                  "appCustomProductPageLocalizations": "#/components/schemas/AppCustomProductPageLocalization",
+                  "appStoreVersionExperimentTreatmentLocalizations": "#/components/schemas/AppStoreVersionExperimentTreatmentLocalization",
+                  "appAssetLibraryVideos": "#/components/schemas/AppAssetLibraryVideo",
+                  "appEventLocalizations": "#/components/schemas/AppEventLocalization"
+                }
+              }
+            }
+          },
+          "links": {
+            "$ref": "#/components/schemas/DocumentLinks"
+          }
+        },
+        "required": [
+          "data",
+          "links"
+        ]
+      },
+      "AppAssetLibraryPlacementCreateRequest": {
+        "type": "object",
+        "title": "AppAssetLibraryPlacementCreateRequest",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "appAssetLibraryPlacements"
+                ]
+              },
+              "attributes": {
+                "type": "object",
+                "properties": {
+                  "placementType": {
+                    "nullable": true,
+                    "$ref": "#/components/schemas/AppAssetLibraryPlacementType"
+                  },
+                  "placementGroup": {
+                    "type": "string",
+                    "nullable": true
+                  }
+                }
+              },
+              "relationships": {
+                "type": "object",
+                "properties": {
+                  "image": {
+                    "type": "object",
+                    "properties": {
+                      "data": {
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "enum": [
+                              "appAssetLibraryImages"
+                            ]
+                          },
+                          "id": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "type"
+                        ]
+                      }
+                    }
+                  },
+                  "video": {
+                    "type": "object",
+                    "properties": {
+                      "data": {
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "enum": [
+                              "appAssetLibraryVideos"
+                            ]
+                          },
+                          "id": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "type"
+                        ]
+                      }
+                    }
+                  },
+                  "appEventLocalization": {
+                    "type": "object",
+                    "properties": {
+                      "data": {
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "enum": [
+                              "appEventLocalizations"
+                            ]
+                          },
+                          "id": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "type"
+                        ]
+                      }
+                    }
+                  },
+                  "appStoreVersionLocalization": {
+                    "type": "object",
+                    "properties": {
+                      "data": {
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "enum": [
+                              "appStoreVersionLocalizations"
+                            ]
+                          },
+                          "id": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "type"
+                        ]
+                      }
+                    }
+                  },
+                  "appCustomProductPageLocalization": {
+                    "type": "object",
+                    "properties": {
+                      "data": {
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "enum": [
+                              "appCustomProductPageLocalizations"
+                            ]
+                          },
+                          "id": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "type"
+                        ]
+                      }
+                    }
+                  },
+                  "appStoreVersionExperimentTreatmentLocalization": {
+                    "type": "object",
+                    "properties": {
+                      "data": {
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "enum": [
+                              "appStoreVersionExperimentTreatmentLocalizations"
+                            ]
+                          },
+                          "id": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "type"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "attributes": {
+                    "type": "object",
+                    "required": [
+                      "placementType"
+                    ]
+                  },
+                  "relationships": {
+                    "type": "object",
+                    "required": [
+                      "image",
+                      "appEventLocalization"
+                    ]
+                  }
+                },
+                "required": [
+                  "relationships",
+                  "attributes"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "attributes": {
+                    "type": "object",
+                    "required": [
+                      "placementType"
+                    ]
+                  },
+                  "relationships": {
+                    "type": "object",
+                    "required": [
+                      "image",
+                      "appStoreVersionLocalization"
+                    ]
+                  }
+                },
+                "required": [
+                  "relationships",
+                  "attributes"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "attributes": {
+                    "type": "object",
+                    "required": [
+                      "placementType"
+                    ]
+                  },
+                  "relationships": {
+                    "type": "object",
+                    "required": [
+                      "image",
+                      "appCustomProductPageLocalization"
+                    ]
+                  }
+                },
+                "required": [
+                  "relationships",
+                  "attributes"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "attributes": {
+                    "type": "object",
+                    "required": [
+                      "placementType"
+                    ]
+                  },
+                  "relationships": {
+                    "type": "object",
+                    "required": [
+                      "image",
+                      "appStoreVersionExperimentTreatmentLocalization"
+                    ]
+                  }
+                },
+                "required": [
+                  "relationships",
+                  "attributes"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "attributes": {
+                    "type": "object",
+                    "required": [
+                      "placementType"
+                    ]
+                  },
+                  "relationships": {
+                    "type": "object",
+                    "required": [
+                      "appEventLocalization",
+                      "video"
+                    ]
+                  }
+                },
+                "required": [
+                  "relationships",
+                  "attributes"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "attributes": {
+                    "type": "object",
+                    "required": [
+                      "placementType"
+                    ]
+                  },
+                  "relationships": {
+                    "type": "object",
+                    "required": [
+                      "video",
+                      "appStoreVersionLocalization"
+                    ]
+                  }
+                },
+                "required": [
+                  "relationships",
+                  "attributes"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "attributes": {
+                    "type": "object",
+                    "required": [
+                      "placementType"
+                    ]
+                  },
+                  "relationships": {
+                    "type": "object",
+                    "required": [
+                      "appCustomProductPageLocalization",
+                      "video"
+                    ]
+                  }
+                },
+                "required": [
+                  "relationships",
+                  "attributes"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "attributes": {
+                    "type": "object",
+                    "required": [
+                      "placementType"
+                    ]
+                  },
+                  "relationships": {
+                    "type": "object",
+                    "required": [
+                      "appStoreVersionExperimentTreatmentLocalization",
+                      "video"
+                    ]
+                  }
+                },
+                "required": [
+                  "relationships",
+                  "attributes"
+                ]
+              }
+            ],
+            "required": [
+              "type"
+            ]
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "AppAssetLibraryRefDatum": {
+        "type": "object",
+        "title": "AppAssetLibraryRefDatum",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "appAssetLibraryRefData"
+            ]
+          },
+          "id": {
+            "type": "string"
+          },
+          "attributes": {
+            "type": "object",
+            "properties": {
+              "features": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "featureId": {
+                      "$ref": "#/components/schemas/AppAssetLibraryFeature"
+                    },
+                    "placementPolicies": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "placementType": {
+                            "$ref": "#/components/schemas/AppAssetLibraryPlacementType"
+                          },
+                          "groupLimits": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "groupIds": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                },
+                                "maxCount": {
+                                  "type": "integer"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "placementProfileGroups": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "placementProfileGroupId": {
+                      "type": "string"
+                    },
+                    "platform": {
+                      "$ref": "#/components/schemas/AppAssetLibraryPlacementPlatform"
+                    },
+                    "displayClassId": {
+                      "$ref": "#/components/schemas/AppAssetLibraryDisplayClass"
+                    }
+                  }
+                }
+              },
+              "imageSpecs": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "specId": {
+                      "type": "string"
+                    },
+                    "shortName": {
+                      "type": "string"
+                    },
+                    "dimensions": {
+                      "type": "object",
+                      "properties": {
+                        "minWidth": {
+                          "type": "integer"
+                        },
+                        "maxWidth": {
+                          "type": "integer"
+                        },
+                        "minHeight": {
+                          "type": "integer"
+                        },
+                        "maxHeight": {
+                          "type": "integer"
+                        }
+                      }
+                    },
+                    "aspectRatio": {
+                      "type": "string"
+                    },
+                    "compatiblePlacementTypes": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/AppAssetLibraryPlacementType"
+                      }
+                    },
+                    "alphaAllowed": {
+                      "type": "boolean"
+                    },
+                    "fileExtensions": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "maxFileSize": {
+                      "type": "integer",
+                      "format": "int64",
+                      "maximum": 9007199254740991,
+                      "minimum": 1
+                    },
+                    "mimeTypes": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "universalAsset": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              },
+              "videoSpecs": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "specId": {
+                      "type": "string"
+                    },
+                    "shortName": {
+                      "type": "string"
+                    },
+                    "dimensions": {
+                      "type": "object",
+                      "properties": {
+                        "minWidth": {
+                          "type": "integer"
+                        },
+                        "maxWidth": {
+                          "type": "integer"
+                        },
+                        "minHeight": {
+                          "type": "integer"
+                        },
+                        "maxHeight": {
+                          "type": "integer"
+                        }
+                      }
+                    },
+                    "aspectRatio": {
+                      "type": "string"
+                    },
+                    "compatiblePlacementTypes": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/AppAssetLibraryPlacementType"
+                      }
+                    },
+                    "frameRates": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "minFps": {
+                            "type": "integer"
+                          },
+                          "maxFps": {
+                            "type": "integer"
+                          }
+                        }
+                      }
+                    },
+                    "duration": {
+                      "type": "object",
+                      "properties": {
+                        "min": {
+                          "type": "string",
+                          "format": "duration"
+                        },
+                        "max": {
+                          "type": "string",
+                          "format": "duration"
+                        }
+                      }
+                    },
+                    "audioRequired": {
+                      "type": "boolean"
+                    },
+                    "fileExtensions": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "maxFileSize": {
+                      "type": "integer",
+                      "format": "int64",
+                      "maximum": 9007199254740991,
+                      "minimum": 1
+                    },
+                    "mimeTypes": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "universalAsset": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              },
+              "placementTypes": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "placementTypeId": {
+                      "$ref": "#/components/schemas/AppAssetLibraryPlacementType"
+                    },
+                    "acceptsAssetCategories": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/AppAssetLibraryAssetCategory"
+                      }
+                    },
+                    "specMappings": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "placementGroupId": {
+                            "type": "string"
+                          },
+                          "specs": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "displayClasses": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "displayClassId": {
+                      "$ref": "#/components/schemas/AppAssetLibraryDisplayClass"
+                    },
+                    "deviceFamily": {
+                      "$ref": "#/components/schemas/DeviceFamily"
+                    },
+                    "screenDimensions": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "links": {
+            "$ref": "#/components/schemas/ResourceLinks"
+          }
+        },
+        "required": [
+          "id",
+          "type"
+        ]
+      },
+      "AppAssetLibraryRefDataResponse": {
+        "type": "object",
+        "title": "AppAssetLibraryRefDataResponse",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AppAssetLibraryRefDatum"
+            }
+          },
+          "links": {
+            "$ref": "#/components/schemas/PagedDocumentLinks"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/PagingInformation"
+          }
+        },
+        "required": [
+          "data",
+          "links"
         ]
       },
       "AppAssetLibraryVideo": {
@@ -16061,6 +18662,169 @@
                       "id",
                       "type"
                     ]
+                  }
+                }
+              }
+            }
+          },
+          "links": {
+            "$ref": "#/components/schemas/ResourceLinks"
+          }
+        },
+        "required": [
+          "id",
+          "type"
+        ]
+      },
+      "AppEventLocalization": {
+        "type": "object",
+        "title": "AppEventLocalization",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "appEventLocalizations"
+            ]
+          },
+          "id": {
+            "type": "string"
+          },
+          "attributes": {
+            "type": "object",
+            "properties": {
+              "locale": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "shortDescription": {
+                "type": "string"
+              },
+              "longDescription": {
+                "type": "string"
+              }
+            }
+          },
+          "relationships": {
+            "type": "object",
+            "properties": {
+              "appEvent": {
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "appEvents"
+                        ]
+                      },
+                      "id": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "type"
+                    ]
+                  }
+                }
+              },
+              "appEventScreenshots": {
+                "type": "object",
+                "properties": {
+                  "links": {
+                    "$ref": "#/components/schemas/RelationshipLinks"
+                  },
+                  "meta": {
+                    "$ref": "#/components/schemas/PagingInformation"
+                  },
+                  "data": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "enum": [
+                            "appEventScreenshots"
+                          ]
+                        },
+                        "id": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "type"
+                      ]
+                    }
+                  }
+                }
+              },
+              "appEventVideoClips": {
+                "type": "object",
+                "properties": {
+                  "links": {
+                    "$ref": "#/components/schemas/RelationshipLinks"
+                  },
+                  "meta": {
+                    "$ref": "#/components/schemas/PagingInformation"
+                  },
+                  "data": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "enum": [
+                            "appEventVideoClips"
+                          ]
+                        },
+                        "id": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "type"
+                      ]
+                    }
+                  }
+                }
+              },
+              "placements": {
+                "type": "object",
+                "properties": {
+                  "links": {
+                    "$ref": "#/components/schemas/RelationshipLinks"
+                  },
+                  "meta": {
+                    "$ref": "#/components/schemas/PagingInformation"
+                  },
+                  "data": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "enum": [
+                            "appAssetLibraryPlacements"
+                          ]
+                        },
+                        "id": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "type"
+                      ]
+                    }
                   }
                 }
               }
@@ -29456,11 +32220,64 @@
           "ARCHIVED"
         ]
       },
+      "AppAssetLibraryDisplayClass": {
+        "type": "string",
+        "enum": [
+          "DEFAULT",
+          "WATCH_ULTRA",
+          "WATCH_SERIES_10",
+          "WATCH_SERIES_7",
+          "WATCH_SERIES_4",
+          "WATCH_SERIES_3",
+          "IPHONE_DUO",
+          "IPHONE_DYNAMIC_ISLAND_LARGE_DISPLAY",
+          "IPHONE_DYNAMIC_ISLAND_MEDIUM_DISPLAY",
+          "IPHONE_FACE_ID_LARGE_DISPLAY",
+          "IPHONE_FACE_ID_MEDIUM_DISPLAY",
+          "IPHONE_HOME_BUTTON_LARGE_DISPLAY",
+          "IPHONE_HOME_BUTTON_MEDIUM_DISPLAY",
+          "IPHONE_HOME_BUTTON_40_DISPLAY",
+          "IPHONE_HOME_BUTTON_35_DISPLAY",
+          "IPAD_13_DISPLAY",
+          "IPAD_11_DISPLAY",
+          "IPAD_129_DISPLAY",
+          "IPAD_105_DISPLAY",
+          "IPAD_97_DISPLAY"
+        ]
+      },
+      "AppAssetLibraryFeature": {
+        "type": "string",
+        "enum": [
+          "APP_STORE_VERSIONS",
+          "CUSTOM_PRODUCT_PAGES",
+          "PRODUCT_PAGE_OPTIMIZATIONS",
+          "IN_APP_EVENTS",
+          "IN_APP_PURCHASES",
+          "SUBSCRIPTIONS",
+          "RETENTION_MESSAGING",
+          "GAME_CENTER",
+          "APP_CLIPS",
+          "APPLE_ADS"
+        ]
+      },
       "AppAssetLibraryMediaType": {
         "type": "string",
         "enum": [
           "IMAGE",
           "VIDEO"
+        ]
+      },
+      "AppAssetLibraryPlacementPlatform": {
+        "type": "string",
+        "enum": [
+          "IPHONE_APP_STORE",
+          "IPAD_APP_STORE",
+          "WATCH_APP_STORE",
+          "IMESSAGE_APP_STORE",
+          "VISION_PRO_APP_STORE",
+          "MAC_APP_STORE",
+          "TV_APP_STORE",
+          "ANY"
         ]
       },
       "AppAssetLibraryPlacementState": {

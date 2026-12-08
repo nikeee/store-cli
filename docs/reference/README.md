@@ -10,6 +10,10 @@ Conventions, output formats and exit codes are in [../commands.md](../commands.m
     - [store apple app](store_apple_app.md) - Show the apps of the team
       - [store apple app list](store_apple_app_list.md) - List all apps of the team
       - [store apple app show](store_apple_app_show.md) - Show the app given by --app
+    - [store apple assets](store_apple_assets.md) - List, upload and delete images of the asset library
+      - [store apple assets delete](store_apple_assets_delete.md) - Delete images from the asset library
+      - [store apple assets list](store_apple_assets_list.md) - List the creative images of the asset library
+      - [store apple assets upload](store_apple_assets_upload.md) - Upload images to the asset library
     - [store apple auth](store_apple_auth.md) - Check the App Store Connect credentials
       - [store apple auth check](store_apple_auth_check.md) - Verify the credentials with one read call
     - [store apple build](store_apple_build.md) - List, inspect and update builds
@@ -27,6 +31,10 @@ Conventions, output formats and exit codes are in [../commands.md](../commands.m
         - [store apple listing locale remove](store_apple_listing_locale_remove.md) - Remove a locale from the version and the app info
       - [store apple listing set](store_apple_listing_set.md) - Change listing texts of one locale
       - [store apple listing show](store_apple_listing_show.md) - Show the listing texts per locale
+    - [store apple placements](store_apple_placements.md) - Set the header and search results images of the product page
+      - [store apple placements delete](store_apple_placements_delete.md) - Remove the header or search results image of one locale
+      - [store apple placements list](store_apple_placements_list.md) - List the header and search results images of a version
+      - [store apple placements set](store_apple_placements_set.md) - Show an image as header or search results image of one locale
     - [store apple previews](store_apple_previews.md) - List, upload and delete app previews
       - [store apple previews delete](store_apple_previews_delete.md) - Delete the app preview set of one locale and device
       - [store apple previews list](store_apple_previews_list.md) - List the app preview sets of a version

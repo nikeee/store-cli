@@ -8,7 +8,7 @@ import (
 
 func newAppleSubmitCmd() *cobra.Command {
 	cmd := &cobra.Command{
-		Use:   "submit <version|latest> [--build N|latest] [--metadata <dir>] [--screenshots <dir>] [--release-notes <dir>] [--release manual|after-approval|scheduled] [--release-date <time>]",
+		Use:   "submit <version|latest> [--build N|latest] [--metadata <dir>] [--screenshots <dir>] [--creatives <dir>] [--release-notes <dir>] [--release manual|after-approval|scheduled] [--release-date <time>]",
 		Short: "Do the whole App Store submission of a version",
 		Long: "The whole App Store submission in one command:\n" +
 			"1. Find the build (--build, default latest = newest VALID, unexpired build of <version>).\n" +
@@ -17,7 +17,7 @@ func newAppleSubmitCmd() *cobra.Command {
 			"   REJECTED, METADATA_REJECTED, INVALID_BINARY); otherwise exit 1 with its state.\n" +
 			"3. Attach the build. Set the release type only when --release is given (scheduled needs\n" +
 			"   --release-date, an RFC 3339 time; --release-date needs --release scheduled).\n" +
-			"4. --metadata: run push against this version.\n" +
+			"4. --metadata: run push against this version (with --screenshots and --creatives).\n" +
 			"5. --release-notes: set \"What's New\" per locale. While the app has never had a released version,\n" +
 			"   this step is skipped with a notice (Apple rejects the field then). Every localization of the\n" +
 			"   version needs a <locale>.txt; a missing one is exit 1 before What's New is set.\n" +
@@ -32,6 +32,7 @@ func newAppleSubmitCmd() *cobra.Command {
 			o.Build, _ = cmd.Flags().GetString("build")
 			o.MetadataDir, _ = cmd.Flags().GetString("metadata")
 			o.ScreenshotsDir, _ = cmd.Flags().GetString("screenshots")
+			o.CreativesDir, _ = cmd.Flags().GetString("creatives")
 			var err error
 			if o.ReleaseType, o.ReleaseDate, err = releaseFlags(cmd); err != nil {
 				return err
@@ -64,6 +65,7 @@ func newAppleSubmitCmd() *cobra.Command {
 	cmd.Flags().String("build", "latest", "build number to submit, or latest (newest valid, unexpired build of the version)")
 	cmd.Flags().String("metadata", "", "metadata directory to push to the version first")
 	addScreenshotsDirFlag(cmd)
+	addCreativesDirFlag(cmd)
 	cmd.Flags().String("release-notes", "", "directory with <locale>.txt What's New texts")
 	cmd.Flags().String("release", "", "how the version is released: manual, after-approval or scheduled")
 	cmd.Flags().String("release-date", "", "release time for --release scheduled, an RFC 3339 time")

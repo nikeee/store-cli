@@ -25,8 +25,8 @@ or in GitHub Actions `uses: nikeee/store-cli@<tag>`.
 3. **Ask before it reaches users or reviewers:** `apple submit`, `apple version submit`, `release`,
    `phased complete`, `apple testflight submit`, `testflight group add-build` (testers get it),
    `google track promote`, `rollout`, `complete`, `bundle upload` to a public track. Ask before
-   anything that deletes: `screenshots delete`, `previews delete`, `images delete`, `build expire`,
-   `listing locale remove`, `testflight tester remove`.
+   anything that deletes: `screenshots delete`, `previews delete`, `images delete`, `assets delete`,
+   `placements delete`, `build expire`, `listing locale remove`, `testflight tester remove`.
 4. **Credentials come from the environment only:** `APPLE_APPSTORE_ISSUER_ID`,
    `APPLE_APPSTORE_API_KEY_ID`, `APPLE_APPSTORE_API_PRIVATE_KEY`, `GOOGLE_PLAY_SERVICE_ACCOUNT_JSON`.
    Never print, echo, log or write them to a file; never ask for a key in chat. Check them with
